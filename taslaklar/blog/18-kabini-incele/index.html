@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blog · Sahadan notlar · FLEXA — Stand Atelier</title>
+<meta name="description" content="Bir FLEXA kabini durak durak inceleyin; her camında bir yazı. Ürün, rehber ve saha üzerine notlar.">
+<link rel="preload" href="../ortak/fonts/InterTight-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../ortak/fonts.css">
+<link rel="stylesheet" href="style.css?v=5">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script>
+(function(d){var r=d.documentElement;r.classList.add('js');
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(rm)r.classList.add('rm');
+if(!rm){try{if(sessionStorage.getItem('k18-cur'))r.classList.add('cur-in')}catch(e){}
+try{var c=d.createElement('canvas');if(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))r.classList.add('gl3d')}catch(e){}}
+setTimeout(function(){if(!window.__k18){r.classList.remove('cur-in','gl3d')}},4000);
+})(document);
+</script>
+</head>
+<body class="pg-k">
+<a class="skip" href="#liste" data-act="list">Yazı listesine geç</a>
+
+<header class="site-h">
+  <a class="brand" href="#">STAND ATELIER</a>
+  <nav class="nav" aria-label="Ana menü">
+    <a href="#">FLEXA</a>
+    <a href="#">Hazır sistemler</a>
+    <a href="index.html" aria-current="page">Blog</a>
+    <a href="#">Teklif al</a>
+    <details class="menu">
+      <summary>Menü</summary>
+      <div class="menu-p">
+        <a href="#">FLEXA</a>
+        <a href="#">Hazır sistemler</a>
+        <a href="index.html" aria-current="page">Blog</a>
+        <a href="#">Teklif al</a>
+      </div>
+    </details>
+    <a class="btn btn-y" href="#"><span>Kabinini tasarla</span></a>
+  </nav>
+</header>
+
+<main class="stage" id="stage" aria-label="Kabini incele: blogun içindekiler">
+  <h1 class="sr">Blog · Sahadan notlar</h1>
+  <div class="gl-host" id="gl" aria-hidden="true"></div>
+
+  <!-- 3D yoksa: durak görseli -->
+  <figure class="st-fig" aria-hidden="true">
+    <img class="st-img" src="../ortak/img/kabin-4k.webp" width="2560" height="1440" alt="" fetchpriority="high" decoding="async">
+  </figure>
+
+  <!-- sıcak noktalar (camlar / pano) -->
+  <div class="hs-layer" id="hs" role="group" aria-label="Kabin camları"></div>
+
+  <!-- üst araç çubuğu -->
+  <div class="tools">
+    <div class="filters" role="group" aria-label="Kategoriye göre süz">
+      <button class="pill" type="button" data-f="all" aria-pressed="true">Tümü <sup>12</sup></button>
+      <button class="pill" type="button" data-f="urun" aria-pressed="false">Ürün <sup>4</sup></button>
+      <button class="pill" type="button" data-f="rehber" aria-pressed="false">Rehber <sup>3</sup></button>
+      <button class="pill" type="button" data-f="saha" aria-pressed="false">Saha <sup>5</sup></button>
+    </div>
+    <button class="pill dn" type="button" aria-pressed="false" data-act="night"><span class="dn-i" aria-hidden="true"></span><span class="dn-t">Gün ışığı</span></button>
+    <button class="pill lst" type="button" data-act="list" aria-haspopup="dialog" aria-controls="liste"><span class="lst-i" aria-hidden="true"><i></i><i></i><i></i></span>Listeyi göster</button>
+  </div>
+
+  <!-- durak kartı -->
+  <section class="card" id="card" aria-live="polite" aria-atomic="false"></section>
+
+  <!-- durak listesi -->
+  <nav class="rail" id="rail" aria-label="Duraklar"></nav>
+
+  <!-- alt gezinme -->
+  <nav class="bar" aria-label="Durak gezinmesi">
+    <span class="bar-p" aria-hidden="true"><i></i></span>
+    <button class="bb bb-prev" type="button" data-act="back"><span aria-hidden="true">←</span> Geri</button>
+    <p class="bar-l" aria-live="polite"><span class="mono bar-n">00 / 18</span><span class="bar-t">Genel bakış</span></p>
+    <button class="bb bb-next" type="button" data-act="next">İleri <span aria-hidden="true">→</span></button>
+  </nav>
+
+  <p class="loader mono" aria-hidden="true"><span></span>Kabin hazırlanıyor</p>
+</main>
+
+<!-- liste çekmecesi -->
+<div class="drawer" id="liste" role="dialog" aria-modal="true" aria-labelledby="dr-h" hidden>
+  <div class="dr-scrim" data-act="list-close"></div>
+  <div class="dr-in">
+    <div class="dr-top">
+      <h2 id="dr-h">Tüm yazılar</h2>
+      <button class="dr-x" type="button" data-act="list-close" aria-label="Listeyi kapat">×</button>
+    </div>
+    <div class="filters dr-f" role="group" aria-label="Kategoriye göre süz">
+      <button class="pill" type="button" data-f="all" aria-pressed="true">Tümü <sup>12</sup></button>
+      <button class="pill" type="button" data-f="urun" aria-pressed="false">Ürün <sup>4</sup></button>
+      <button class="pill" type="button" data-f="rehber" aria-pressed="false">Rehber <sup>3</sup></button>
+      <button class="pill" type="button" data-f="saha" aria-pressed="false">Saha <sup>5</sup></button>
+    </div>
+    <p class="sr" id="count" aria-live="polite"></p>
+    <ol class="dr-list" id="dr-list"></ol>
+    <h3 class="mono dr-h2">Duraklar</h3>
+    <ol class="dr-stops" id="dr-stops"></ol>
+  </div>
+</div>
+
+<noscript><style>.stage,.drawer{display:none!important}</style>
+  <p style="padding:24px">Bu sayfa kabini durak durak göstermek için JavaScript kullanır. <a href="yazi.html">Yazıyı okuyun</a>.</p>
+</noscript>
+
+<a class="back-all" href="../index.html">← Tüm seçenekler</a>
+<div class="curtain" aria-hidden="true"><div class="curtain-in"><span class="mono c-k"></span><span class="c-tt"><span></span></span><span class="c-bar"></span></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script type="module" src="main.js?v=5"></script>
+</body>
+</html>

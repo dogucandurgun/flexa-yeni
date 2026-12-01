@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog — Sahadan notlar · FLEXA · Stand Atelier</title>
+<meta name="description" content="FLEXA modüler kabin üzerine sahadan, üründen ve karar anlarından kısa notlar.">
+<link rel="preload" as="image" href="../ortak/img/kabin-4k.webp" fetchpriority="high">
+<link rel="stylesheet" href="../ortak/fonts.css">
+<link rel="stylesheet" href="style.css">
+<script>
+  // Hareket yalnızca JS varsa ve kullanıcı azaltılmış hareket istemiyorsa açılır.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');
+</script>
+</head>
+<body>
+<a class="skip" href="#yazilar">İçeriğe geç</a>
+
+<header class="site">
+  <a class="brand" href="#">STAND ATELIER</a>
+  <nav aria-label="Ana menü">
+    <a href="#" class="opt">FLEXA</a>
+    <a href="#" class="opt">Hazır sistemler</a>
+    <a href="#" aria-current="page">Blog</a>
+    <a href="#" class="opt">Teklif al</a>
+    <a href="#" class="pill pill--yellow">Kabinini tasarla</a>
+  </nav>
+</header>
+
+<main>
+  <!-- AÇILIŞ: kabin cephesinden bakış -->
+  <section class="intro" aria-labelledby="intro-title">
+    <div class="stage">
+      <div class="photo" id="photo">
+        <img src="../ortak/img/kabin-4k.webp" width="2560" height="1440" alt="Stüdyoda siyah alüminyum profilli, dört yüzü cam FLEXA kabin" fetchpriority="high" decoding="async">
+      </div>
+      <div class="veil" aria-hidden="true"></div>
+
+      <div class="frame" id="frame" aria-hidden="true">
+        <div class="glass"></div>
+      </div>
+
+      <div class="dims" id="dims" aria-hidden="true">
+        <div class="dim dim--w"><span class="tick"></span><span class="lbl" id="dimW">480 cm</span><span class="tick"></span></div>
+        <div class="dim dim--h"><span class="tick"></span><span class="lbl">295 cm</span><span class="tick"></span></div>
+      </div>
+
+      <p class="intro-eyebrow mono" id="eyebrow"><span class="dot"></span>Blog · <span id="model">FLEXA 480 cephesi</span></p>
+      <p class="hint mono" id="hint" aria-hidden="true"><span class="long">Cephenin içine </span>kaydırın <span class="arrow">↓</span></p>
+
+      <div class="intro-copy">
+        <h1 id="intro-title" class="display">Sahadan notlar.</h1>
+        <div class="intro-sub">
+          <p class="lede">FLEXA'yı sahaya taşıyanlar için kısa, uygulanabilir yazılar: ürün, karar ve hazırlık.</p>
+          <a class="latest" href="#yazi-03"><span class="mono">Son yazı</span> Üç boy, tek sistem <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="journal">
+  <!-- SÜZGEÇ -->
+  <div class="filterbar" id="filterbar">
+    <div class="filter" role="group" aria-label="Kategoriye göre süz">
+      <button type="button" data-f="all" aria-pressed="true">Tümü <span class="c">3</span></button>
+      <button type="button" data-f="urun" aria-pressed="false">Ürün <span class="c">1</span></button>
+      <button type="button" data-f="rehber" aria-pressed="false">Rehber <span class="c">1</span></button>
+      <button type="button" data-f="saha" aria-pressed="false">Saha <span class="c">1</span></button>
+    </div>
+    <p class="mono count" aria-live="polite" id="count">3 yazı</p>
+  </div>
+
+  <!-- SAHNELER -->
+  <section id="yazilar" class="scenes" aria-label="Yazılar">
+    <article class="scene" id="yazi-03" data-cat="urun">
+      <div class="rule" aria-hidden="true"><span class="tick"></span><span class="line"></span><span class="lbl mono"><b class="seq">01</b> / <b class="tot">03</b></span><span class="line"></span><span class="tick"></span></div>
+      <a class="media" href="#" tabindex="-1" aria-hidden="true">
+        <div class="clip"><img src="../ortak/img/kabin-4k.webp" width="2560" height="1440" alt="" loading="lazy" decoding="async"></div>
+        <span class="tag mono">No 03</span>
+      </a>
+      <div class="text">
+        <p class="kunye mono">03 · Ürün · 22 Kasım 2026 · 2 dk</p>
+        <h2 class="title"><a href="#">Üç boy, tek sistem: FLEXA 240, 480 ve 600</a></h2>
+        <p class="ozet">En ve yükseklik hep aynı; değişen yalnızca uzunluk. Hangi boyun hangi işe yaradığını tek sayfada anlattık.</p>
+        <a class="read" href="#">Yazıyı oku <span aria-hidden="true">→</span><span class="vh"> — Üç boy, tek sistem</span></a>
+      </div>
+    </article>
+
+    <article class="scene" id="yazi-02" data-cat="rehber">
+      <div class="rule" aria-hidden="true"><span class="tick"></span><span class="line"></span><span class="lbl mono"><b class="seq">02</b> / <b class="tot">03</b></span><span class="line"></span><span class="tick"></span></div>
+      <a class="media" href="#" tabindex="-1" aria-hidden="true">
+        <div class="clip"><img src="../ortak/img/yer-bogaz-poster.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async"></div>
+        <span class="tag mono">No 02</span>
+      </a>
+      <div class="text">
+        <p class="kunye mono">02 · Rehber · 20 Kasım 2026 · 2 dk</p>
+        <h2 class="title"><a href="#">Kiralamak mı, satın almak mı?</a></h2>
+        <p class="ozet">Tek bir proje mi yapıyorsunuz, yoksa her sezon yeni bir adres mi açıyorsunuz? Kararı kolaylaştıran dört soru.</p>
+        <a class="read" href="#">Yazıyı oku <span aria-hidden="true">→</span><span class="vh"> — Kiralamak mı, satın almak mı?</span></a>
+      </div>
+    </article>
+
+    <article class="scene" id="yazi-01" data-cat="saha">
+      <div class="rule" aria-hidden="true"><span class="tick"></span><span class="line"></span><span class="lbl mono"><b class="seq">03</b> / <b class="tot">03</b></span><span class="line"></span><span class="tick"></span></div>
+      <a class="media" href="#" tabindex="-1" aria-hidden="true">
+        <div class="clip"><img src="../ortak/img/yer-03-santiye.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async"></div>
+        <span class="tag mono">No 01</span>
+      </a>
+      <div class="text">
+        <p class="kunye mono">01 · Saha · 18 Kasım 2026 · 2 dk</p>
+        <h2 class="title"><a href="#">Kabin gelmeden önce sahada sorulacak beş soru</a></h2>
+        <p class="ozet">Zemin, erişim, elektrik, izin ve görünürlük. Kurulum gününü sorunsuz yapan hazırlık listesi.</p>
+        <a class="read" href="#">Yazıyı oku <span aria-hidden="true">→</span><span class="vh"> — Sahada sorulacak beş soru</span></a>
+      </div>
+    </article>
+  </section>
+  </div>
+
+  <!-- Sağdaki sayfa dizini -->
+  <nav class="index" id="index" aria-label="Yazı dizini">
+    <a href="#yazi-03" data-for="yazi-03"><span class="n mono">03</span><span class="t">Ürün</span></a>
+    <a href="#yazi-02" data-for="yazi-02"><span class="n mono">02</span><span class="t">Rehber</span></a>
+    <a href="#yazi-01" data-for="yazi-01"><span class="n mono">01</span><span class="t">Saha</span></a>
+  </nav>
+
+  <!-- ÜRÜN -->
+  <section class="product" aria-labelledby="product-title">
+    <div class="rule rule--wide" aria-hidden="true"><span class="tick"></span><span class="line"></span><span class="lbl mono">FLEXA</span><span class="line"></span><span class="tick"></span></div>
+    <p class="mono eyebrow">FLEXA · Modüler kabin</p>
+    <h2 id="product-title" class="display product-title">Kabininizi şimdi tasarlayın.</h2>
+    <figure class="sizes">
+      <div class="sizes-clip"><img src="../ortak/img/uc-boy-yan-yana.webp" width="4074" height="880" alt="Yan yana üç FLEXA boyu: 240, 480 ve 600 cm uzunluğunda kabin cepheleri" loading="lazy" decoding="async"></div>
+      <figcaption class="sizes-dims mono" aria-hidden="true">
+        <span style="left:1.8%;width:20%">240</span>
+        <span style="left:24.2%;width:32.6%">480</span>
+        <span style="left:59.2%;width:39%">600</span>
+      </figcaption>
+    </figure>
+    <p class="mono spec">Uzunluk 240 / 480 / 600 × en 240 × yükseklik 295 cm</p>
+    <div class="cta">
+      <a href="#" class="pill pill--yellow pill--lg">Kabinini tasarla</a>
+      <a href="#" class="pill pill--line pill--lg">Teklif al</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span class="brand">STAND ATELIER</span>
+  <span class="mono">© 2026 · FLEXA modüler kabin</span>
+</footer>
+
+<a class="back" href="../index.html">← Tüm seçenekler</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="main.js" defer></script>
+</body>
+</html>

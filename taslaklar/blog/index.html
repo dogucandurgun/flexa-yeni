@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog seçenekleri · FLEXA taslakları</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+  body { margin: 0; background: #ECEAE6; color: #141414; font-family: 'Inter Tight', system-ui, sans-serif }
+  .ic { max-width: 1320px; margin: 0 auto; padding: 72px clamp(16px, 4vw, 48px) 120px }
+  .mono { font: 12px 'IBM Plex Mono', monospace; letter-spacing: .08em; color: #65605A; text-transform: uppercase }
+  h1 { font-size: clamp(48px, 8vw, 112px); letter-spacing: -.045em; line-height: .92; margin: 16px 0 12px }
+  p.lead { font-size: 19px; color: #3A3835; max-width: 56ch; line-height: 1.5; margin: 0 0 48px }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr)); gap: 20px }
+  a { color: inherit; text-decoration: none }
+  li a { display: block; background: #fff; border-radius: 20px; overflow: hidden; transition: transform .5s cubic-bezier(.16,1,.3,1) }
+  li a:hover { transform: translateY(-4px) }
+  .on { height: 260px; overflow: hidden; border-bottom: 1px solid rgba(20,20,20,.1); position: relative; background: #ECEAE6 }
+  .on iframe { width: 1440px; height: 1040px; border: 0; transform: scale(.3); transform-origin: 0 0; pointer-events: none; position: absolute; left: 0; top: 0 }
+  .m { padding: 20px 22px 24px }
+  .m h2 { font-size: 24px; letter-spacing: -.025em; margin: 8px 0 6px }
+  .m p { margin: 0; color: #3A3835; font-size: 15px; line-height: 1.5 }
+  h2.bolum { font-size: 32px; letter-spacing: -.03em; margin: 56px 0 8px; padding-top: 20px; border-top: 1px solid rgba(20,20,20,.14) }
+  .bolum-alt { color: #65605A; margin: 0 0 24px; font-size: 16px }
+  .yeni li a { outline: 2px solid #F2B300; outline-offset: -2px }
+  .on img { width: 100%; height: 100%; object-fit: cover; display: block }
+</style>
+</head>
+<body>
+<div class="ic">
+  <a class="mono" href="../">← Taslaklar</a>
+  <h1>Blog seçenekleri</h1>
+  <p class="lead">Aynı üç yazı ve sitenin renkleriyle 35 çalışma. Birine tıklayın, tam sayfa açılır; sağ alttaki düğmeyle buraya dönersiniz. Üzerine gelince ve kaydırınca hareket edenleri deneyin.</p>
+  <h2 class="bolum">Son çalışmalar · Mimarın Notları'na giden yol</h2>
+  <p class="bolum-alt">Yelpazeden ipe: sitedeki bugünkü sayfadan önceki denemeler. Güncel hâli: <a href="/flexa-yeni/blog/" style="text-decoration:underline">Mimarın Notları</a>.</p>
+  <ul class="yeni">
+    <li><a href="30-yelpaze/"><div class="on"><iframe src="30-yelpaze/" loading="lazy" tabindex="-1" title=""></iframe></div><div class="m"><span class="mono">30</span><h2>Yelpaze</h2><p>Kartlar el gibi açılır; üzerine gelince öne çıkar.</p></div></a></li>
+    <li><a href="31-kart-destesi/"><div class="on"><iframe src="31-kart-destesi/" loading="lazy" tabindex="-1" title=""></iframe></div><div class="m"><span class="mono">31</span><h2>Kalabalık kart destesi</h2><p>Büyük deste; imleçle dalgalanır, sürüklenir, kaydırınca toplanır.</p></div></a></li>
+    <li><a href="32-dagnik-masa/"><div class="on"><iframe src="32-dagnik-masa/" loading="lazy" tabindex="-1" title=""></iframe></div><div class="m"><span class="mono">32</span><h2>Dağınık masa</h2><p>Yazı kartları masaya saçılmış durur.</p></div></a></li>
+    <li><a href="33-ucan-kartlar/"><div class="on"><iframe src="33-ucan-kartlar/" loading="lazy" tabindex="-1" title=""></iframe></div><div class="m"><span class="mono">33</span><h2>Uçan kartlar</h2><p>Dağınık kartlar kaydırınca listedeki yerine uçar.</p></div></a></li>
+    <li><a href="34-halat-ilk/"><div class="on"><iframe src="34-halat-ilk/" loading="lazy" tabindex="-1" title=""></iframe></div><div class="m"><span class="mono">34</span><h2>Halat, ilk sürüm</h2><p>Kartlar ipe mandalla asılı; ilk çizim ip ve mandal.</p></div></a></li>
+    <li><a href="35-el-yazisi/"><div class="on"><iframe src="35-el-yazisi/" loading="lazy" tabindex="-1" title=""></iframe></div><div class="m"><span class="mono">35</span><h2>El yazısı başlık</h2><p>Hasır ip, ahşap mandal, mimar el yazısı başlık.</p></div></a></li>
+    <li><a href="29-baslik/"><div class="on"><img src="29-baslik/baslik-secenekleri.png" alt="" loading="lazy"></div><div class="m"><span class="mono">29</span><h2>Başlık seçenekleri</h2><p>"Mimarın Notları" başlığı için yazı biçimi denemeleri.</p></div></a></li>
+  </ul>
+  <h2 class="bolum">Giriş animasyonu · 22'nin açılış varyantları</h2>
+  <p class="bolum-alt">Hepsi seçilen 22 ile aynı sayfa; yalnız ilk açılış farklı. Sayfayı her açışta animasyon baştan oynar (yenileyerek tekrar izleyin).</p>
+  <ul class="yeni">
+    <li><a href="28-giris-giysuz/"><div class="on"><img src="ortak/img/yer-bogaz-poster.webp" alt=""></div><div class="m"><span class="mono">28</span><h2>Giydirme + süzülüş</h2><p>Kamera yandan ve uzaktan süzülerek 3/4 açıya gelirken folyolar camlara sırayla, yukarıdan aşağı iner.</p></div></a></li>
+    <li><a href="24-giris-giydirme/"><div class="on"><img src="ortak/img/renk-sari.webp" alt=""></div><div class="m"><span class="mono">24</span><h2>Folyo giydirme</h2><p>Kabin kurulu, camlar boş; folyolar soldan sağa sırayla yukarıdan aşağı vinil gibi uygulanır, üzerinden ışık geçer.</p></div></a></li>
+    <li><a href="25-giris-isik/"><div class="on"><img src="ortak/img/yer-05-istasyon.webp" alt=""></div><div class="m"><span class="mono">25</span><h2>Vitrin ışıkları yanıyor</h2><p>Alacakaranlıkta siluet; önce tavan ışıkları yanar, folyolar sırayla aydınlanır, en son ortam ışığı gelir.</p></div></a></li>
+    <li><a href="26-giris-suzulus/"><div class="on"><img src="ortak/img/yer-01-kayak.webp" alt=""></div><div class="m"><span class="mono">26</span><h2>Kamera süzülüşü</h2><p>Kabin hazır; kamera uzaktan, alçaktan, yandan başlayıp dönerek 3/4 açıya süzülür, folyolar geçerken belirir.</p></div></a></li>
+    <li><a href="27-giris-paket/"><div class="on"><img src="ortak/img/boy-480.webp" alt=""></div><div class="m"><span class="mono">27</span><h2>Paketten açılış</h2><p>Yassı paketle başlar: çatı kalkar, dikmeler teleskop gibi uzar, cepheler aşağıdan açılır (mekanizma temsilî).</p></div></a></li>
+  </ul>
+  <h2 class="bolum">Yeni · hareketli seçenekler</h2>
+  <p class="bolum-alt">Bunlar çalışan sayfalar: açın, aşağı kaydırın, fareyle üzerine gelin, kategori düğmelerine tıklayın.</p>
+  <ul class="yeni">
+    <li><a href="09-kabin-penceresi/"><div class="on"><img src="ortak/img/kabin-4k.webp" alt=""></div><div class="m"><span class="mono">09 · Yeni</span><h2>Kabin penceresi</h2><p>Görsel kabinin camından görünür; kaydırdıkça çerçeve büyüyüp tam ekrana açılır. Her yazı kendi sahnesinde alttan yukarı açılır.</p></div></a></li>
+    <li><a href="10-moduler-cephe/"><div class="on"><img src="ortak/img/renk-petrol.webp" alt=""></div><div class="m"><span class="mono">10 · Yeni</span><h2>Modüler cephe</h2><p>Liste bir kabin cephesi: her yazı bir panel. Paneller açılırken giyinir; kategori seçince kayarak yeniden dizilir.</p></div></a></li>
+    <li><a href="11-kinetik-indeks/"><div class="on"><img src="ortak/img/yer-bogaz-poster.webp" alt=""></div><div class="m"><span class="mono">11 · Yeni · liste + yazı</span><h2>Kinetik indeks</h2><p>Dev başlık satırları, imleci izleyen görsel; tıklayınca sarı perdeyle yazı sayfasına geçer. Yazı sayfası da hareketli.</p></div></a></li>
+    <li><a href="12-paketten-acilan/"><div class="on"><img src="ortak/img/boy-480.webp" alt=""></div><div class="m"><span class="mono">12 · Yeni</span><h2>Paketten açılan</h2><p>Yassı paket kaydırdıkça 3D açılıp kabin olur; yazı kartları katlanmış gelir, cephe gibi dikilir.</p></div></a></li>
+    <li><a href="13-canli-bento/"><div class="on"><img src="ortak/img/renk-sari.webp" alt=""></div><div class="m"><span class="mono">13 · Yeni · 3D</span><h2>Canlı bento</h2><p>Karolardan ızgara: sürüklenip çevrilen gerçek 3D FLEXA (240/480/600), sayarak gelen ölçü, renk değiştiren kabin, bülten.</p></div></a></li>
+    <li><a href="14-yatay-sinematik/"><div class="on"><img src="ortak/img/yer-01-kayak.webp" alt=""></div><div class="m"><span class="mono">14 · Yeni</span><h2>Yatay sinematik</h2><p>Koyu zemin; aşağı kaydırdıkça yazılar yana akar, ortaya gelen kart büyür. Sürükleme ve ok tuşları çalışır.</p></div></a></li>
+    <li><a href="15-adres-degistiren/"><div class="on"><img src="ortak/img/yer-02-avm.webp" alt=""></div><div class="m"><span class="mono">15 · Yeni</span><h2>Adres değiştiren kabin</h2><p>Kamera kıpırdamaz; kaydırdıkça aynı kabinin adresi değişir (AVM, kayak, sahil, istasyon, fuar, şantiye). Yazılar bu sahnelerde.</p></div></a></li>
+    <li><a href="16-apple-news/"><div class="on"><img src="ortak/img/yer-06-fuar.webp" alt=""></div><div class="m"><span class="mono">16 · Yeni · 12 yazı · liste + yazı</span><h2>Apple News yapısı</h2><p>Yelpaze kapaklar, kaydırdıkça koyulaşan cümleler, sarı kategori bandı, tablet önizleme, süzgeç + "Daha fazla yükle", karşılaştırma tablosu, bülten, SSS.</p></div></a></li>
+    <li><a href="17-kabin-kuruluyor/"><div class="on"><img src="ortak/img/kabin-4k.webp" alt=""></div><div class="m"><span class="mono">17 · Yeni · 3D · kabinle etkileşim</span><h2>Kabin kuruluyor</h2><p>Kaydırdıkça 3D kabin kurulur, her parça bir yazı taşır. Camlara tıklayın, sürükleyip panele çevirin, kapıdan içeri girin, bantları boyayın, ışığı açın.</p></div></a></li>
+    <li><a href="18-kabini-incele/"><div class="on"><img src="ortak/img/renk-krem.webp" alt=""></div><div class="m"><span class="mono">18 · Yeni · 3D · 17'nin incelemeli sürümü</span><h2>Kabini incele</h2><p>Duraklı ilerleme: her kaydırma tek durak. Kamera her cama yaklaşır, yazı büyük ve net okunur; numaralı düğmelerle cama gidin, yakından inceleyin, kapıdan girin.</p></div></a></li>
+    <li><a href="19-kabin-sade/"><div class="on"><img src="ortak/img/kabin-4k.webp" alt=""></div><div class="m"><span class="mono">19 · Yeni · 18'in sade sürümü</span><h2>Kabin, sade</h2><p>Yalnız kabin ve 12 cam: her kaydırma bir cama yaklaşır, tek kartta başlık ve "Oku". Fazlası yok.</p></div></a></li>
+    <li><a href="20-kabin-kayan/"><div class="on"><img src="ortak/img/yer-bogaz-poster.webp" alt=""></div><div class="m"><span class="mono">20 · Yeni · 19'un varyantı</span><h2>Kabin, kayan kamera</h2><p>19 ile aynı, tek fark: aynı yüzdeki camlar arasında kamera açısını değiştirmeden yana kayar; yalnız köşelerde döner.</p></div></a></li>
+    <li><a href="21-kabin-akan/"><div class="on"><img src="ortak/img/yer-01-kayak.webp" alt=""></div><div class="m"><span class="mono">21 · Yeni · 20'nin varyantı</span><h2>Kabin, akan kamera</h2><p>Kamera kaydırmaya doğrudan bağlı: kaydırdığınız kadar akar, bırakınca en yakın cama oturur. Kaydırmalar arasında bekleme yok.</p></div></a></li>
+    <li><a href="22-kabin-sessiz/"><div class="on"><img src="ortak/img/renk-yesil.webp" alt=""></div><div class="m"><span class="mono">22</span><h2>Kabin, sessiz bağlantı</h2><p>"Tüm yazılar" düğme değil, altında küçük ok olan sessiz bir yazı bağlantısı; ok açılışta bir kez kıpırdar.</p></div></a></li>
+    <li><a href="23-kabin-peek/"><div class="on"><img src="ortak/img/yer-avm-poster.webp" alt=""></div><div class="m"><span class="mono">23 · Yeni · 21'in varyantı</span><h2>Kabin, alttan görünen liste</h2><p>Düğme yok: ekranın altında listenin üst kenarı (tutamak ve ilk kapakların şeridi) görünür; tıklayınca ya da kaydırınca liste açılır.</p></div></a></li>
+  </ul>
+  <h2 class="bolum">İlk sekiz · durağan taslaklar</h2>
+  <ul>
+    <li><a href="01-ikili-satirlar.html"><div class="on"><iframe src="01-ikili-satirlar.html" loading="lazy" tabindex="-1" title=""></iframe></div><div class="m"><span class="mono">01</span><h2>İkili satırlar</h2><p>Ortalı dev başlık; yazılar ana sayfadaki çizgili satırlarla, görsel bir sağda bir solda.</p></div></a></li>
+    <li><a href="02-indeks-listesi.html"><div class="on"><iframe src="02-indeks-listesi.html" loading="lazy" tabindex="-1" title=""></iframe></div><div class="m"><span class="mono">02</span><h2>İndeks listesi</h2><p>Dev başlıklar alt alta; üzerine gelince görsel belirir, diğer başlıklar solar.</p></div></a></li>
+    <li><a href="03-bento.html"><div class="on"><iframe src="03-bento.html" loading="lazy" tabindex="-1" title=""></iframe></div><div class="m"><span class="mono">03</span><h2>Bento ızgara</h2><p>Farklı boyda kutular: yazılar, ölçü, sarı “tasarla” kutusu ve bülten aynı ızgarada.</p></div></a></li>
+    <li><a href="04-yigilan-kartlar.html"><div class="on"><iframe src="04-yigilan-kartlar.html" loading="lazy" tabindex="-1" title=""></iframe></div><div class="m"><span class="mono">04</span><h2>Yığılan kartlar</h2><p>Her yazı büyük bir kart; aşağı kaydırdıkça bir sonraki üstüne biner.</p></div></a></li>
+    <li><a href="05-koyu-serit.html"><div class="on"><iframe src="05-koyu-serit.html" loading="lazy" tabindex="-1" title=""></iframe></div><div class="m"><span class="mono">05</span><h2>Koyu yatay şerit</h2><p>Koyu zemin, tam ekran açılış görseli, yazılar yana akan büyük kartlarda.</p></div></a></li>
+    <li><a href="06-saha-defteri.html"><div class="on"><iframe src="06-saha-defteri.html" loading="lazy" tabindex="-1" title=""></iframe></div><div class="m"><span class="mono">06</span><h2>Saha defteri</h2><p>Teknik pafta: kareli zemin, siyah profil çubuğu, ölçü çizgisi, antet kutusu.</p></div></a></li>
+    <li><a href="07-apple-newsroom.html"><div class="on"><iframe src="07-apple-newsroom.html" loading="lazy" tabindex="-1" title=""></iframe></div><div class="m"><span class="mono">07 · İlk deneme</span><h2>Apple Newsroom</h2><p>Yapışkan alt menü, bölünmüş öne çıkan kart, beyaz kart ızgarası.</p></div></a></li>
+    <li><a href="08-mimari-dergi.html"><div class="on"><iframe src="08-mimari-dergi.html" loading="lazy" tabindex="-1" title=""></iframe></div><div class="m"><span class="mono">08 · İkinci deneme</span><h2>Mimari dergi</h2><p>Künye şeridi, ince dev başlık, geniş kapak hikâyesi.</p></div></a></li>
+  </ul>
+</div>
+</body>
+</html>

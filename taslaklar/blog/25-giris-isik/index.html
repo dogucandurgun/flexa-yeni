@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="tr" data-intro="isik">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sahadan notlar · Blog · Stand Atelier</title>
+<meta name="description" content="FLEXA blogu: ürün, rehber ve saha üzerine notlar. Kabinin her camında bir yazı.">
+<meta name="theme-color" content="#F3F2EF">
+<link rel="preload" href="../ortak/fonts/InterTight-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../ortak/fonts.css">
+<link rel="stylesheet" href="style.css?v=g6">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script>
+(function(r){r.classList.add('js');
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)r.classList.add('rm');
+try{var c=document.createElement('canvas');if(c.getContext('webgl2')||c.getContext('webgl'))r.classList.add('gl3d')}catch(e){}
+})(document.documentElement);
+</script>
+</head>
+<body class="pg-k">
+<a class="skip" href="#yazilar">Yazı listesine geç</a>
+
+<header class="site-h">
+  <a class="brand" href="#">STAND ATELIER</a>
+  <nav class="nav" aria-label="Ana menü">
+    <a href="#">FLEXA</a>
+    <a href="#">Hazır sistemler</a>
+    <a href="index.html" aria-current="page">Blog</a>
+    <a href="#">Teklif al</a>
+    <details class="menu">
+      <summary>Menü</summary>
+      <div class="menu-p">
+        <a href="#">FLEXA</a>
+        <a href="#">Hazır sistemler</a>
+        <a href="index.html" aria-current="page">Blog</a>
+        <a href="#">Teklif al</a>
+      </div>
+    </details>
+    <a class="btn btn-y" href="#">Kabinini tasarla</a>
+  </nav>
+</header>
+
+<main class="stage" id="stage">
+  <div class="gl-host" id="gl" aria-hidden="true"></div>
+  <figure class="st-fig" aria-hidden="true"><img class="st-img" src="../ortak/img/kabin-4k.webp" width="2560" height="1440" alt="" decoding="async"></figure>
+
+  <div class="dots" id="dots" role="group" aria-label="Kabindeki yazılar"></div>
+
+  <div class="intro" id="intro">
+    <h1>Sahadan notlar.</h1>
+    <p>Kaydırın, kabindeki yazıları gezin.</p>
+  </div>
+
+  <article class="card" id="card" aria-live="polite"></article>
+
+  <div class="end" id="end">
+    <button class="btn btn-l btn-w" type="button" data-act="list">Tüm yazılar</button>
+    <a class="btn btn-l btn-y" href="#">Kabinini tasarla</a>
+  </div>
+
+  <button class="all-b" type="button" data-act="list" aria-haspopup="dialog" aria-controls="liste">Tüm yazılar</button>
+
+  <nav class="pill" aria-label="Yazılar arasında gezin">
+    <button class="pb" type="button" data-act="prev" aria-label="Önceki"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+    <span class="pn" aria-live="polite">12 yazı</span>
+    <button class="pb" type="button" data-act="next" aria-label="Sonraki"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+    <span class="pp" aria-hidden="true"><i></i></span>
+  </nav>
+
+  <a class="back-all" href="../index.html">← Tüm seçenekler</a>
+  <button class="alt-tum" type="button" data-act="list" aria-controls="yazilar">Tüm yazılar <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg></button>
+</main>
+
+<section class="yz" id="yazilar" aria-labelledby="yz-h">
+  <div class="yz-in">
+    <div class="yz-bas">
+      <h2 id="yz-h">Tüm yazılar</h2>
+      <p>Kabindeki on iki yazı öne çıkanlar. Hepsi burada.</p>
+    </div>
+    <div id="yz-one"></div>
+    <ul class="yz-grid" id="yz-grid"></ul>
+  </div>
+  <div class="yz-son">
+    <h2>Kabininizi şimdi tasarlayın.</h2>
+    <div><a class="btn btn-l btn-y" href="#">Kabinini tasarla</a> <a class="btn btn-l btn-w" href="#">Teklif al</a></div>
+  </div>
+</section>
+
+<div class="list" id="liste" role="dialog" aria-modal="true" aria-labelledby="ls-h" hidden>
+  <div class="ls-in">
+    <div class="ls-top">
+      <h2 id="ls-h">Tüm yazılar</h2>
+      <button class="ls-x" type="button" data-act="list-close">Kapat</button>
+    </div>
+    <ol class="ls" id="ls"></ol>
+  </div>
+</div>
+
+<noscript><style>.stage{display:none!important}</style><p style="padding:96px 24px">Bu sayfa için JavaScript gerekir. <a href="yazi.html?id=1">İlk yazıyı okuyun</a>.</p></noscript>
+
+<script type="module" src="main.js?v=g6"></script>
+</body>
+</html>

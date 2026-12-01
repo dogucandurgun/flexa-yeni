@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="tr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog — modüler cephe</title>
+<meta name="description" content="FLEXA blogu: modüler kabin, geçici mekân ve kurulum üzerine sahadan notlar.">
+<script>
+  // JS var: hareketli başlangıç durumları yalnız hareket tercih edilmiyorsa ve GSAP gelirse uygulanır.
+  (function (d) {
+    var h = d.documentElement;
+    h.classList.remove('no-js'); h.classList.add('js');
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      h.classList.add('anim');
+      // Güvenlik: betik 3 sn içinde hazır değilse içerik görünür kalsın.
+      setTimeout(function () { if (!window.__cepheReady) h.classList.remove('anim'); }, 3000);
+    }
+  })(document);
+</script>
+<link rel="preload" href="../ortak/img/kabin-4k.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="../ortak/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip" href="#cephe">Yazılara geç</a>
+
+<header class="site-head">
+  <a class="brand" href="#">STAND ATELIER</a>
+  <nav class="site-nav" aria-label="Ana menü">
+    <a class="hide-sm" href="#">FLEXA</a>
+    <a class="hide-sm" href="#">Hazır sistemler</a>
+    <a class="hide-xs is-active" href="#" aria-current="page">Blog</a>
+    <a class="hide-sm" href="#">Teklif al</a>
+    <a class="pill pill--yellow pill--sm" href="#">Kabinini tasarla</a>
+  </nav>
+</header>
+
+<main>
+  <section class="intro" aria-labelledby="baslik">
+    <div class="kunye-bar mono">
+      <span class="reveal-fade">STAND ATELIER — BLOG</span>
+      <span class="reveal-fade">CEPHE · <span data-count>3</span> YAZI · 240 × 295</span>
+    </div>
+    <h1 id="baslik" class="title">
+      <span class="line"><span class="line-in">Sahadan</span></span>
+      <span class="line"><span class="line-in">notlar.</span></span>
+    </h1>
+    <div class="intro-foot">
+      <p class="lede reveal-fade">Modüler kabin, geçici mekân ve kurulum üzerine kısa yazılar. Her yazı cephede bir modül.</p>
+      <div class="filters reveal-fade" role="group" aria-label="Kategoriye göre süz">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">Tümü</button>
+        <button type="button" class="chip" data-filter="urun" aria-pressed="false">Ürün</button>
+        <button type="button" class="chip" data-filter="rehber" aria-pressed="false">Rehber</button>
+        <button type="button" class="chip" data-filter="saha" aria-pressed="false">Saha</button>
+      </div>
+    </div>
+    <p class="sr-only" aria-live="polite" data-status></p>
+  </section>
+
+  <section class="cephe-wrap" aria-label="Yazılar">
+    <div class="dim-v" aria-hidden="true"><span class="dim-v-line"></span><span class="dim-v-label mono">295 cm</span></div>
+
+    <div class="cephe" id="cephe">
+
+      <!-- Yazı 03 -->
+      <article class="mod post slot-h" data-cat="urun" data-post="03">
+        <a class="post-link" href="#yazi-03">
+          <span class="dress">
+            <span class="post-media"><img src="../ortak/img/kabin-4k.webp" alt="Açık gri stüdyoda FLEXA kabin." width="2560" height="1440" fetchpriority="high"></span>
+            <span class="plate">
+              <span class="kunye mono"><span>03 · ÜRÜN</span><span>2 DK</span></span>
+              <span class="post-title">Üç boy, tek sistem: FLEXA 240, 480 ve 600</span>
+              <time class="meta" datetime="2026-11-22">22 Kasım 2026</time>
+              <span class="plate-more"><span class="excerpt">En ve yükseklik hep aynı; değişen yalnızca uzunluk. Hangi boyun hangi işe yaradığını tek sayfada anlattık.</span></span>
+            </span>
+          </span>
+        </a>
+        <span class="glass glass-over" aria-hidden="true"><span class="glass-streak"></span><span class="glass-code mono">03 · ÜRÜN</span></span>
+      </article>
+
+      <!-- Yazı 02 -->
+      <article class="mod post slot-b" data-cat="rehber" data-post="02">
+        <a class="post-link" href="#yazi-02">
+          <span class="dress">
+            <span class="post-media"><img src="../ortak/img/yer-bogaz-poster.webp" alt="Boğaz kıyısında kurulmuş FLEXA kabin." width="1920" height="1080" loading="lazy"></span>
+            <span class="plate">
+              <span class="kunye mono"><span>02 · REHBER</span><span>2 DK</span></span>
+              <span class="post-title">Kiralamak mı, satın almak mı?</span>
+              <time class="meta" datetime="2026-11-20">20 Kasım 2026</time>
+              <span class="plate-more"><span class="excerpt">Tek bir proje mi yapıyorsunuz, yoksa her sezon yeni bir adres mi açıyorsunuz? Kararı kolaylaştıran dört soru.</span></span>
+            </span>
+          </span>
+        </a>
+        <span class="glass glass-over" aria-hidden="true"><span class="glass-streak"></span><span class="glass-code mono">02 · REHBER</span></span>
+      </article>
+
+      <!-- Cam modül -->
+      <div class="mod glass glass-fill" data-area="g1" aria-hidden="true"><span class="glass-streak"></span><span class="glass-code mono">M · CAM</span></div>
+
+      <!-- Sarı panel -->
+      <a class="mod cta" href="#" data-area="cta">
+        <span class="dress">
+          <span class="mono cta-code">KONFİGÜRATÖR</span>
+          <span class="cta-title">Kabininizi tasarlayın <span class="arrow" aria-hidden="true">→</span></span>
+        </span>
+      </a>
+
+      <!-- Ölçü modülü -->
+      <a class="mod dims" href="#yazi-03" data-area="dim" aria-label="Üç boyu karşılaştır: 240, 480 ve 600 cm uzunluk; en 240, yükseklik 295 cm.">
+        <span class="dress">
+          <span class="mono dims-code"><span>ÖLÇÜ · CM</span><span>EN 240 · YÜKSEKLİK 295</span></span>
+          <span class="dims-rows" aria-hidden="true">
+            <span class="dims-row" style="--w:.4"><span class="dims-num">240</span><span class="dims-bar"><i></i></span></span>
+            <span class="dims-row" style="--w:.8"><span class="dims-num">480</span><span class="dims-bar"><i></i></span></span>
+            <span class="dims-row" style="--w:1"><span class="dims-num">600</span><span class="dims-bar"><i></i></span></span>
+          </span>
+          <span class="dims-link">Üç boyu karşılaştır <span aria-hidden="true">→</span></span>
+        </span>
+      </a>
+
+      <!-- Yazı 01 -->
+      <article class="mod post slot-c" data-cat="saha" data-post="01">
+        <a class="post-link" href="#yazi-01">
+          <span class="dress">
+            <span class="post-media"><img src="../ortak/img/yer-03-santiye.webp" alt="Şantiye sahasında FLEXA kabin." width="1920" height="1080" loading="lazy"></span>
+            <span class="plate">
+              <span class="kunye mono"><span>01 · SAHA</span><span>2 DK</span></span>
+              <span class="post-title">Kabin gelmeden önce sahada sorulacak beş soru</span>
+              <time class="meta" datetime="2026-11-18">18 Kasım 2026</time>
+              <span class="plate-more"><span class="excerpt">Zemin, erişim, elektrik, izin ve görünürlük. Kurulum gününü sorunsuz yapan hazırlık listesi.</span></span>
+            </span>
+          </span>
+        </a>
+        <span class="glass glass-over" aria-hidden="true"><span class="glass-streak"></span><span class="glass-code mono">01 · SAHA</span></span>
+      </article>
+
+      <!-- Cam modül -->
+      <div class="mod glass glass-fill" data-area="g2" aria-hidden="true"><span class="glass-streak"></span><span class="glass-code mono">M · CAM</span></div>
+
+      <!-- Bülten -->
+      <div class="mod news" data-area="news">
+        <div class="dress">
+          <p class="mono news-code">BÜLTEN · AYDA BİR</p>
+          <p class="news-title">Yeni not çıktığında haber verelim.</p>
+          <form class="news-form" novalidate>
+            <label class="mono news-label" for="eposta">E-posta adresiniz</label>
+            <div class="news-row">
+              <input id="eposta" name="eposta" type="email" autocomplete="email" placeholder="ad@firma.com" required>
+              <button type="submit" class="pill pill--light">Kaydol</button>
+            </div>
+            <p class="news-msg mono" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="dim-h" aria-hidden="true">
+      <span class="dim-h-end"></span>
+      <span class="dim-h-line"></span>
+      <span class="dim-h-label mono">600 cm</span>
+      <span class="dim-h-line"></span>
+      <span class="dim-h-end"></span>
+    </div>
+  </section>
+
+  <section class="product" aria-labelledby="urun-baslik">
+    <div class="product-head">
+      <p class="mono product-code">FLEXA · 240 / 480 / 600</p>
+      <h2 id="urun-baslik" class="product-title">
+        <span class="line"><span class="line-in">Kabininizi şimdi</span></span>
+        <span class="line"><span class="line-in">tasarlayın.</span></span>
+      </h2>
+      <div class="product-side">
+      <p class="product-lede">En 240, yükseklik 295 cm. Uzunluğu siz seçin: 240, 480 ya da 600 cm. Cepheyi modül modül kurun.</p>
+      <div class="product-cta">
+        <a class="pill pill--yellow" href="#">Kabinini tasarla</a>
+        <a class="pill pill--outline" href="#">Teklif al</a>
+      </div>
+      </div>
+    </div>
+    <figure class="product-fig">
+      <img src="../ortak/img/uc-boy-yan-yana.webp" alt="FLEXA 240, 480 ve 600 yan yana." width="4074" height="880" loading="lazy">
+      <figcaption class="mono product-cap"><span style="--l:1.8%;--w:19.8%">240 cm</span><span style="--l:24.2%;--w:32.4%">480 cm</span><span style="--l:59.2%;--w:39%">600 cm</span></figcaption>
+    </figure>
+  </section>
+</main>
+
+<footer class="site-foot mono">
+  <span>© 2026 STAND ATELIER</span><span>FLEXA MODÜLER KABİN</span>
+</footer>
+
+<div class="cursor-tag" aria-hidden="true">Oku →</div>
+<a class="back" href="../index.html">← Tüm seçenekler</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Flip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
