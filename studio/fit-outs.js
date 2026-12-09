@@ -29,7 +29,13 @@ Object.assign(FITS,{
  kahve:q('FLEXA Kahve',240,[p('tezgah','Servis tezgâhı'),p('makine','Kahve makineleri'),p('raf','Raflar')]),
  bilgi:q('FLEXA Bilgi',240,[p('oturma','Oturma'),p('bitki','Bitki'),p('ekran','Ekran')]),
  karsilama:q('FLEXA Karşılama',240,[p('oturma','Oturma'),p('raf','Raf'),p('ekran','Ekran')]),
- vitrin:q('FLEXA Vitrin',240,[p('urun','Ürün duvarı'),p('kavanoz','Kavanozlar'),p('grafik','Grafik'),p('hali','Zemin kaplaması')])});
+ vitrin:q('FLEXA Vitrin',240,[p('urun','Ürün duvarı'),p('kavanoz','Kavanozlar'),p('grafik','Grafik'),p('hali','Zemin kaplaması')]),
+ // 2026-12-09: tasarımcının KOLEKSIYONSAHNE konseptleri (site-yeni render/koleksiyon_web.py); Studio yalnız p-* paketlerini kullanır (gövde Studio'nun modülü)
+ bekleme:q('FLEXA Bekleme',240,[p('oturma','Oturma'),p('raf','Raf'),p('grafik','Grafik'),p('klima','Klima')]),
+ bakkal:q('FLEXA Bakkal',600,[p('raf','Raflar ve kasa'),p('urun','Ürünler'),p('tabela','Tabelalar ve grafik')],'slide'),
+ calisma:q('FLEXA Çalışma Odası',480,[p('oturma','Oturma köşesi'),p('masa','Çalışma masası'),p('raf','Duvar rafları'),p('bitki','Bitkiler'),p('grafik','Grafik duvar')]),
+ // iki 480 yan yana + üstte teras (korkuluklu güverte) ve dış merdiven; model iki modülün ortasına göre çizildi → ön modülden 120 cm geri
+ 'kafe-teras':{...q('FLEXA Teras Kafe',480,[p('tezgah','Servis tezgâhı'),p('oturma','Oturma'),p('teras','Teras mobilyası'),p('saksi','Saksılar'),p('duvar','Duvar kaplamaları')]),hostZ:120,dz:-120}});
 for(const [id,f] of Object.entries(FITS))f.model=`./assets/${id}.glb`;
 export function cleanFit(value,size){const f=value&&Object.hasOwn(FITS,value.id)?FITS[value.id]:null;if(!f||f.size!==size)return null;return {id:value.id,packs:f.packs.map((_,i)=>Array.isArray(value.packs)?value.packs[i]!==false:true)};}
 // Footprints (module coordinates, cm) that block the walk mode.
@@ -38,7 +44,9 @@ export function parseCode(id,code){const f=FITS[id],m=/^d([01]+)$/.exec(code||''
 // Project items for a system opened from the site.
 export function systemItems(id,code){
  const f=Object.hasOwn(FITS,id)?FITS[id]:null;if(!f)return null;
- const host={id:id+'-1',kind:'module',size:f.size,x:0,z:0,level:0,rotation:0,floor:'oak',walls:{front:{type:f.front},back:{type:'solid',color:'#e7e1d6'},left:{type:'glass'},right:{type:'glass'}},fit:{id,packs:parseCode(id,code)}};
+ const host={id:id+'-1',kind:'module',size:f.size,x:0,z:f.hostZ||0,level:0,rotation:0,floor:'oak',walls:{front:{type:f.front},back:{type:'solid',color:'#e7e1d6'},left:{type:'glass'},right:{type:'glass'}},fit:{id,packs:parseCode(id,code)}};
  const door=f.door===undefined?[]:[{id:id+'-door',kind:'door',hostId:host.id,face:'front',doorType:f.doorType||'single',offset:f.door,hinge:'right',size:f.size,x:0,z:0,level:0,rotation:0}];
+ if(id==='kafe-teras'){const m=(i,z,o={})=>({id:id+'-'+i,kind:'module',size:480,x:0,z,level:0,rotation:0,floor:'oak',walls:{front:{type:'glass'},back:{type:'glass'},left:{type:'glass'},right:{type:'glass'}},...o}),rail=Object.fromEntries(['front','back','left','right'].map(k=>[k,{type:'railing'}]));
+  return [host,...door,m(2,-120),m(3,120,{level:1,floor:'deck',walls:rail}),m(4,-120,{level:1,floor:'deck',walls:rail}),{id:id+'-stairs',kind:'stairs',size:480,x:295,z:362.5,level:0,rotation:0}];}
  return [host,...door];
 }

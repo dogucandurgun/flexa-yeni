@@ -400,3 +400,12 @@
 #flexa-building-studio .fb-step-next svg{width:18px;height:18px}
 
 @media(prefers-reduced-motion:reduce){#flexa-building-studio *{transition:none!important}}
+
+/* 2026-12-09: sitenin kabin detayındaki görseller (panel, zemin, ışık) ve bant rengi */
+#flexa-building-studio .fb-swatch-img{background-size:cover;background-position:center}
+#flexa-building-studio .fb-band-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#flexa-building-studio .fb-band-row button{width:28px;height:28px;border-radius:50%;border:0;padding:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgb(20 20 20/.14),0 0 0 2px #fff,0 0 0 3px transparent}
+#flexa-building-studio .fb-band-row button[aria-pressed=true]{box-shadow:inset 0 0 0 1px rgb(20 20 20/.14),0 0 0 2px #fff,0 0 0 3.5px #0071e3}
+#flexa-building-studio .fb-band-ozel{width:28px;height:28px;border-radius:50%;overflow:hidden;background:conic-gradient(#e9a400,#c4561e,#2f4a3a,#1f3a5f,#e9a400);position:relative}
+#flexa-building-studio .fb-band-ozel input{opacity:0;width:100%;height:100%;cursor:pointer}
+#flexa-building-studio .fb-section-label small{font-weight:400;opacity:.6}
