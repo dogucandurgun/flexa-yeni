@@ -36,6 +36,21 @@ Object.assign(FITS,{
  calisma:q('FLEXA Çalışma Odası',480,[p('oturma','Oturma köşesi'),p('masa','Çalışma masası'),p('raf','Duvar rafları'),p('bitki','Bitkiler'),p('grafik','Grafik duvar')]),
  // iki 480 yan yana + üstte teras (korkuluklu güverte) ve dış merdiven; model iki modülün ortasına göre çizildi → ön modülden 120 cm geri
  'kafe-teras':{...q('FLEXA Teras Kafe',480,[p('tezgah','Servis tezgâhı'),p('oturma','Oturma'),p('teras','Teras mobilyası'),p('saksi','Saksılar'),p('duvar','Duvar kaplamaları')]),hostZ:120,dz:-120}});
+// 2026-12-10: Koleksiyon tasarımcının yeni SketchUp modelleriyle (site-yeni render/koleksiyon_web.py, assets/3d/sistem/<id>.glb). Paket sırası sitedekiyle
+// birebir (lib/sistem-uyarla.ts donanim) — ?u=d<bit> aynen taşınır. Eski magaza / market / lounge / lansman tanımlarının yerini alır.
+Object.assign(FITS,{
+ 'kafe-kiosk':q('FLEXA Kafe Kiosk',480,[p('banko','Servis bankosu'),p('vitrin','Pasta vitrini'),p('kasa','Kasa bankosu'),p('kahve','Kahve köşesi'),p('raf','Duvar rafları'),p('menu','Menü panosu'),{...p('tavan','Ahşap tavan'),ceiling:true},p('duvar','Tuğla arka duvar')]),
+ 'kafe-mini':q('FLEXA Kafe Mini',240,[p('banko','Servis bankosu'),p('kahve','Kahve köşesi'),p('raf','Duvar rafları'),p('menu','Menü panosu'),p('kaplama','Ahşap duvar kaplaması')]),
+ 'kafe-cati':{...q('FLEXA Çatı Kafe',480,[p('banko','Servis bankosu'),p('vitrin','Pasta vitrini'),p('kasa','Kasa bankosu'),p('kahve','Kahve köşesi'),p('raf','Duvar rafları'),p('menu','Menü panosu'),p('oturma','Bar tabureleri'),p('teras','Teras mobilyası'),p('saksi','Saksılar'),{...p('tavan','Ahşap tavan'),ceiling:true},p('duvar','Tuğla arka duvar')]),hostZ:120,dz:-120},
+ magaza:q('FLEXA Mağaza',600,[p('raf','Askılı raf sistemi'),p('ust','Duvar rafları'),p('masa','Sergi masaları'),p('kasa','Kasa bankosu'),p('kaide','Sergi kaideleri'),p('duvar','Beton görünümlü duvar')]),
+ market:q('FLEXA Market',600,[p('sogutucu','Soğuk içecek dolabı'),p('elektronik','Elektronik reyonu'),p('atistirmalik','Atıştırmalık reyonu'),p('bakim','Oto bakım reyonu'),p('sag','Yan duvar dolabı'),p('kasa','Kasa bankosu')]),
+ supurge:q('FLEXA Süpürge Deneyimi',240,[p('sergi','Ürün sergi duvarı'),p('test','Deneme zemini')]),
+ klima:q('FLEXA Klima Deneyimi',240,[p('urun','Klima'),p('oturma','Koltuk'),p('sehpa','Sehpa ve aksesuarlar'),p('ekran','Tanıtım ekranı'),p('bitki','Bitki'),p('hali','Halı')]),
+ hava:q('FLEXA Hava Deneyimi',240,[p('oturma','Koltuk'),p('sehpa','Sehpa'),p('ekran','Tanıtım ekranı'),p('bitki','Bitki'),p('hali','Halı')]),
+ lansman:q('FLEXA Lansman Vitrini',480,[p('sahne','Sergi platformu'),p('stand','Ürün standı'),p('kiosk','Dijital kiosk'),p('grafik','Grafik duvar'),{...p('spot','Raylı spotlar'),ceiling:true}]),
+ lounge:q('FLEXA Lounge',480,[p('koltuk','Kanepe'),p('puf','Puflar'),p('sehpa','Orta sehpa'),p('tv','TV ünitesi'),p('dolap','Yan dolap'),p('hali','Halı')]),
+ gorusme:q('FLEXA Mobil Müşteri Görüşme Alanı',600,[p('masa1','Görüşme masası 1',[],['p-masa1','p-isik']),   /* tasarımcının sarkıtları (sitede hep açık) masayla birlikte */
+  p('masa2','Görüşme masası 2'),p('banko','Karşılama bankosu')])});
 for(const [id,f] of Object.entries(FITS))f.model=`./assets/${id}.glb`;
 export function cleanFit(value,size){const f=value&&Object.hasOwn(FITS,value.id)?FITS[value.id]:null;if(!f||f.size!==size)return null;return {id:value.id,packs:f.packs.map((_,i)=>Array.isArray(value.packs)?value.packs[i]!==false:true)};}
 // Footprints (module coordinates, cm) that block the walk mode.
@@ -46,7 +61,7 @@ export function systemItems(id,code){
  const f=Object.hasOwn(FITS,id)?FITS[id]:null;if(!f)return null;
  const host={id:id+'-1',kind:'module',size:f.size,x:0,z:f.hostZ||0,level:0,rotation:0,floor:'oak',walls:{front:{type:f.front},back:{type:'solid',color:'#e7e1d6'},left:{type:'glass'},right:{type:'glass'}},fit:{id,packs:parseCode(id,code)}};
  const door=f.door===undefined?[]:[{id:id+'-door',kind:'door',hostId:host.id,face:'front',doorType:f.doorType||'single',offset:f.door,hinge:'right',size:f.size,x:0,z:0,level:0,rotation:0}];
- if(id==='kafe-teras'){const m=(i,z,o={})=>({id:id+'-'+i,kind:'module',size:480,x:0,z,level:0,rotation:0,floor:'oak',walls:{front:{type:'glass'},back:{type:'glass'},left:{type:'glass'},right:{type:'glass'}},...o}),rail=Object.fromEntries(['front','back','left','right'].map(k=>[k,{type:'railing'}]));
+ if(id==='kafe-teras'||id==='kafe-cati'){const m=(i,z,o={})=>({id:id+'-'+i,kind:'module',size:480,x:0,z,level:0,rotation:0,floor:'oak',walls:{front:{type:'glass'},back:{type:'glass'},left:{type:'glass'},right:{type:'glass'}},...o}),rail=Object.fromEntries(['front','back','left','right'].map(k=>[k,{type:'railing'}]));
   return [host,...door,m(2,-120),m(3,120,{level:1,floor:'deck',walls:rail}),m(4,-120,{level:1,floor:'deck',walls:rail}),{id:id+'-stairs',kind:'stairs',size:480,x:295,z:362.5,level:0,rotation:0}];}
  return [host,...door];
 }
