@@ -24,7 +24,8 @@ function name(o){if(!o)return '';if(o.kind==='module')return `${isTerrace(o)?'Te
 const twoLeaves=o=>['double','slide2'].includes(o?.doorType);
 function label(o){const peers=project.items.filter(x=>x.kind===o.kind),modules=project.items.filter(x=>x.kind==='module'),host=['ad','door'].includes(o.kind)?modules.findIndex(m=>m.id===o.hostId):-1;return `${String(peers.indexOf(o)+1).padStart(2,'0')} · ${name(o)} · ${o.level===0?'Zemin':o.level+'. kat'}${host>=0?' · Modül '+String(host+1).padStart(2,'0'):''}`;}
 function notify(text,error=false){clearTimeout(messageTimer);const box=$('.fb-message');box.textContent=text;box.classList.toggle('fb-error',error);box.classList.toggle('fb-show',!!text);messageTimer=setTimeout(()=>box.classList.toggle('fb-show',false),error?5200:3200);}
-function persist(){try{localStorage.setItem(paylasim?PAYLASILAN:KAYIT,JSON.stringify(paylasim?{hash:paylasim,project}:{...project,plannerVersion:4}));$('[data-out=saved]').textContent='Bu cihazda otomatik kaydedildi.';}catch{$('[data-out=saved]').textContent='Bu tarayıcı kayda izin vermiyor. Tasarımı “Paylaş” linkiyle saklayabilirsiniz.';}}
+let kayitUyarisi=false;   // kayıt kapalıysa bir kez haber verilir
+function persist(){try{localStorage.setItem(paylasim?PAYLASILAN:KAYIT,JSON.stringify(paylasim?{hash:paylasim,project}:{...project,plannerVersion:4}));}catch{if(!kayitUyarisi){kayitUyarisi=true;setTimeout(()=>notify('Bu tarayıcı kayda izin vermiyor. Tasarımı “Paylaş” linkiyle saklayabilirsiniz.',true),3400);}}}
 function renderObjectList(){
  const list=$('.fb-object-list');list.replaceChildren();$('[data-out=objects-total]').textContent=project.items.length;
  const ordered=[...project.items].sort((a,b)=>a.level-b.level||({module:0,door:1,ad:2,box:3,stairs:4}[a.kind]-{module:0,door:1,ad:2,box:3,stairs:4}[b.kind]));

@@ -32,7 +32,6 @@
 .fb-project-actions{display:flex;align-items:center;gap:2px}
 
 /* Settings dropdown */
-.fb-save-indicator{font-size:12px;color:var(--muted);margin-top:14px!important}
 .fb-footnote{font-size:11px;color:var(--faint);margin-top:8px!important;line-height:1.5}
 
 /* Layout */
