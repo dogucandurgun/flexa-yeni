@@ -49,19 +49,27 @@ Object.assign(FITS,{
  hava:q('FLEXA Hava Deneyimi',240,[p('oturma','Koltuk'),p('sehpa','Sehpa'),p('ekran','Tanıtım ekranı'),p('bitki','Bitki'),p('hali','Halı')]),
  lansman:q('FLEXA Lansman Vitrini',480,[p('sahne','Sergi platformu'),p('stand','Ürün standı'),p('kiosk','Dijital kiosk'),p('grafik','Grafik duvar'),{...p('spot','Raylı spotlar'),ceiling:true}]),
  lounge:q('FLEXA Lounge',480,[p('koltuk','Kanepe'),p('puf','Puflar'),p('sehpa','Orta sehpa'),p('tv','TV ünitesi'),p('dolap','Yan dolap'),p('hali','Halı')]),
- gorusme:q('FLEXA Mobil Müşteri Görüşme Alanı',600,[p('masa1','Görüşme masası 1',[],['p-masa1','p-isik']),   /* tasarımcının sarkıtları (sitede hep açık) masayla birlikte */
-  p('masa2','Görüşme masası 2'),p('banko','Karşılama bankosu')])});
+ gorusme:q('FLEXA Mobil Müşteri Görüşme Alanı',600,[p('masa1','Görüşme masası 1'),p('masa2','Görüşme masası 2'),p('banko','Karşılama bankosu'),{...p('lamba','Sarkıt lambalar'),ceiling:true}]),
+ // 2026-12-14: tasarımcının Ofis-480'i
+ 'musteri-karsilama':q('FLEXA Müşteri Karşılama Alanı',480,[p('koltuk','Koltuklar'),p('sehpa','Sehpa'),p('masa','Çalışma masası'),p('sandalye','Sandalyeler'),p('ekran','Duvar ekranı'),p('raf','Duvar rafları'),p('bitki','Bitki'),p('hali','Halı'),{...p('spot','Raylı spotlar'),ceiling:true},{...p('lamba','Sarkıt lamba'),ceiling:true}])});
 for(const [id,f] of Object.entries(FITS))f.model=`./assets/${id}.glb`;
 export function cleanFit(value,size){const f=value&&Object.hasOwn(FITS,value.id)?FITS[value.id]:null;if(!f||f.size!==size)return null;return {id:value.id,packs:f.packs.map((_,i)=>Array.isArray(value.packs)?value.packs[i]!==false:true)};}
 // Footprints (module coordinates, cm) that block the walk mode.
 export function fitSolids(fit){const f=FITS[fit?.id];if(!f)return [];return f.packs.flatMap((p,i)=>fit.packs[i]||(p.off&&fit.packs[p.offNeeds])?p.solid||[]:[]);}
 export function parseCode(id,code){const f=FITS[id],m=/^d([01]+)$/.exec(code||'');return m&&m[1].length===f.packs.length?[...m[1]].map(x=>x==='1'):f.packs.map(()=>true);}
+// Cepheler (tasarımcının modelinden okundu, 2026-12-14): her yüzde panel sırası soldan sağa / arkadan öne
+const C={type:'glass'},K={type:'sandvic'},LT={type:'lambri',ters:true},YAN={type:'sandvic',ic:'#8e3b04',dis:'ofis'};
+const w4=(front,back,left,right)=>{const f=l=>Array.isArray(l)?{type:l[0].type,panels:l}:l;return {front:f(front),back:f(back),left:f(left),right:f(right)};};
+FITS['musteri-karsilama'].walls=w4(C,[C,C,LT,LT],[{type:'panjur-siyah'},{type:'lightbox'}],[YAN,YAN]);FITS['musteri-karsilama'].band='#e19a03';
+FITS.gorusme.walls=w4(C,[C,C,C,LT,LT],C,C);
+FITS.market.walls=w4(C,K,K,K);
+FITS.klima.band='#1b4364';
 // Project items for a system opened from the site.
 export function systemItems(id,code){
  const f=Object.hasOwn(FITS,id)?FITS[id]:null;if(!f)return null;
- const host={id:id+'-1',kind:'module',size:f.size,x:0,z:f.hostZ||0,level:0,rotation:0,floor:'oak',walls:{front:{type:f.front},back:{type:'solid',color:'#e7e1d6'},left:{type:'glass'},right:{type:'glass'}},fit:{id,packs:parseCode(id,code)}};
+ const host={id:id+'-1',kind:'module',size:f.size,x:0,z:f.hostZ||0,level:0,rotation:0,floor:f.floor||'oak',walls:f.walls?JSON.parse(JSON.stringify(f.walls)):{front:{type:f.front},back:{type:'solid',color:'#e7e1d6'},left:{type:'glass'},right:{type:'glass'}},fit:{id,packs:parseCode(id,code)}};
  const door=f.door===undefined?[]:[{id:id+'-door',kind:'door',hostId:host.id,face:'front',doorType:f.doorType||'single',offset:f.door,hinge:'right',size:f.size,x:0,z:0,level:0,rotation:0}];
  if(id==='kafe-teras'||id==='kafe-cati'){const m=(i,z,o={})=>({id:id+'-'+i,kind:'module',size:480,x:0,z,level:0,rotation:0,floor:'oak',walls:{front:{type:'glass'},back:{type:'glass'},left:{type:'glass'},right:{type:'glass'}},...o}),rail=Object.fromEntries(['front','back','left','right'].map(k=>[k,{type:'railing'}]));
-  return [host,...door,m(2,-120),m(3,120,{level:1,floor:'deck',walls:rail}),m(4,-120,{level:1,floor:'deck',walls:rail}),{id:id+'-stairs',kind:'stairs',size:480,x:295,z:362.5,level:0,rotation:0}];}
+  return [host,...door,m(2,-120),m(3,120,{level:1,floor:'oak',walls:rail,...(id==='kafe-cati'?{open:true}:{})}),m(4,-120,{level:1,floor:'oak',walls:rail}),{id:id+'-stairs',kind:'stairs',size:480,x:295,z:id==='kafe-cati'?115:362.5,level:0,rotation:0}];}
  return [host,...door];
 }

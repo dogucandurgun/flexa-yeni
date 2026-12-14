@@ -32,13 +32,6 @@
 .fb-project-actions{display:flex;align-items:center;gap:2px}
 
 /* Settings dropdown */
-.fb-project-settings{position:relative}
-.fb-project-settings summary::-webkit-details-marker{display:none}
-.fb-project-settings[open] summary{background:var(--soft)}
-.fb-settings-menu{position:absolute;right:0;top:48px;width:300px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:8px 18px 18px;z-index:40;max-height:calc(100dvh - 80px);overflow:auto}
-.fb-settings-menu .fb-section-label{margin-top:16px}
-#flexa-building-studio .fb-menu-item{display:block;width:100%;text-align:left;padding:10px 0;font-size:14px;border-bottom:1px solid var(--line);border-radius:0}
-#flexa-building-studio .fb-menu-item:hover{color:var(--ink-2);text-decoration:underline}
 .fb-save-indicator{font-size:12px;color:var(--muted);margin-top:14px!important}
 .fb-footnote{font-size:11px;color:var(--faint);margin-top:8px!important;line-height:1.5}
 
@@ -51,15 +44,6 @@
 .fb-scene canvas:focus,.fb-scene canvas:focus-visible{outline:none}
 
 /* Canvas overlays */
-.fb-selection-bar{position:absolute;left:16px;top:16px;z-index:10}
-.fb-filter summary{list-style:none;cursor:pointer;background:var(--white);border-radius:var(--pill);padding:8px 14px;font-size:13px;color:var(--muted);box-shadow:var(--shadow);user-select:none}
-.fb-filter summary::-webkit-details-marker{display:none}
-.fb-filter summary b{color:var(--ink);font-weight:600}
-.fb-filter summary::after{content:"";display:inline-block;width:6px;height:6px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:rotate(45deg);margin:0 0 3px 9px}
-.fb-pick-filters{position:absolute;top:44px;left:0;min-width:200px;background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);padding:6px;display:grid}
-#flexa-building-studio .fb-pick-filters button{text-align:left;padding:9px 12px;font-size:14px}
-#flexa-building-studio .fb-pick-filters button:hover{background:var(--soft)}
-#flexa-building-studio .fb-pick-filters button.fb-active{font-weight:600;background:var(--soft)}
 
 .fb-view-tools{position:absolute;left:16px;bottom:20px;z-index:10;display:flex;gap:8px}
 
@@ -238,9 +222,7 @@
  #flexa-building-studio .fb-tool-switch button{padding:10px}
  .fb-bottom-tools{bottom:12px}
  .fb-message{bottom:68px}
- .fb-selection-bar{left:12px;top:12px}
  .fb-start-guide{padding:24px}
- .fb-settings-menu{position:fixed;left:12px;right:12px;top:60px;width:auto}
 }
 /* Ad print spec */
 .fb-print-spec{margin-top:8px;padding-top:18px;border-top:1px solid var(--line)}
@@ -286,7 +268,6 @@
 .fb-floor-terrazzo{background:radial-gradient(circle,#5f5f5c 1.6px,transparent 2px) 3px 4px/11px 13px,radial-gradient(circle,#c9b9a0 2px,transparent 2.4px) 7px 1px/15px 12px,radial-gradient(circle,#8fa08a 1.4px,transparent 1.8px) 1px 8px/9px 14px,#e8e5de}
 .fb-floor-carpet{background:repeating-linear-gradient(45deg,#3d3f44 0 2px,#313337 2px 4px)}
 .fb-floor-rubber{background:radial-gradient(circle,#36373a 3px,transparent 3.6px) 0 0/12px 12px,#1d1e1f}
-.fb-floor-deck{background:repeating-linear-gradient(0deg,#7b6c5e 0 3px,#6a5c4f 3px 4px,#7b6c5e 4px 13px,#2e2822 13px 15px)}
 
 /* İçeride gez (first-person walk) */
 #flexa-building-studio .fb-walk-button{position:absolute;right:16px;top:16px;z-index:10;display:flex;align-items:center;gap:8px;height:42px;padding:0 18px 0 14px;border-radius:var(--pill);background:var(--ink);color:var(--white);font-size:13px;font-weight:600;box-shadow:var(--shadow)}
@@ -306,7 +287,7 @@
 .fb-walking .fb-header,.fb-walking .fb-sidebar{display:none!important}
 .fb-walking .fb-main{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
 .fb-walking .fb-workspace{height:100%!important}
-.fb-walking .fb-selection-bar,.fb-walking .fb-view-tools,.fb-walking .fb-bottom-tools,.fb-walking .fb-tape-bar,.fb-walking .fb-walk-button,.fb-walking .fb-start-guide,.fb-walking .fb-context-menu,.fb-walking .fb-drag-hint{display:none!important}
+.fb-walking .fb-view-tools,.fb-walking .fb-bottom-tools,.fb-walking .fb-tape-bar,.fb-walking .fb-walk-button,.fb-walking .fb-start-guide,.fb-walking .fb-context-menu,.fb-walking .fb-drag-hint{display:none!important}
 .fb-walking .fb-walk-hud{display:block}
 .fb-walking .fb-scene{cursor:grab}
 .fb-walk-vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.28) 100%);z-index:5}
@@ -409,3 +390,86 @@
 #flexa-building-studio .fb-band-ozel{width:28px;height:28px;border-radius:50%;overflow:hidden;background:conic-gradient(#e9a400,#c4561e,#2f4a3a,#1f3a5f,#e9a400);position:relative}
 #flexa-building-studio .fb-band-ozel input{opacity:0;width:100%;height:100%;cursor:pointer}
 #flexa-building-studio .fb-section-label small{font-weight:400;opacity:.6}
+
+/* Duvardaki panel: Tümü · 1 · 2 … (tek panel seçimi, 2026-12-14) */
+#flexa-building-studio .fb-panel-pick{display:flex;gap:4px;margin:2px 0 12px;padding:3px;border-radius:10px;background:#f1f0ed}
+#flexa-building-studio .fb-panel-pick[hidden]{display:none}
+#flexa-building-studio .fb-panel-pick button{flex:1 1 0;min-width:0;min-height:32px;padding:0 6px;border:0;border-radius:8px;background:none;color:#55534e;font:inherit;font-size:13px;font-weight:550;cursor:pointer}
+#flexa-building-studio .fb-panel-pick button:hover{color:#111}
+#flexa-building-studio .fb-panel-pick button[aria-pressed=true]{background:#fff;color:#111;box-shadow:0 1px 3px rgb(0 0 0/.14)}
+#flexa-building-studio .fb-panel-pick button:focus-visible{outline:2px solid #111;outline-offset:1px}
+#flexa-building-studio .fb-wall-editor>.fb-link-button:not([hidden]){display:block;margin:0 0 8px}
+
+/* Panel kartı: seçilen panelin yanında kaplama ve kapı seçenekleri (2026-12-14) */
+.fb-kart{position:absolute;left:0;top:0;z-index:11;width:336px;padding:14px;border-radius:16px;background:var(--white);box-shadow:0 2px 6px rgb(0 0 0/.08),0 16px 40px rgb(0 0 0/.16)}
+.fb-kart[hidden],.fb-walking .fb-kart{display:none!important}
+.fb-kart-bas{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}
+.fb-kart-bas strong{font-size:15px;font-weight:650}
+.fb-kart-bas svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+#flexa-building-studio .fb-kart-bas button{width:36px;height:36px;display:grid;place-items:center;margin:-8px -8px -8px 0;border-radius:50%;color:var(--muted)}
+#flexa-building-studio .fb-kart-bas button:hover{background:var(--soft);color:var(--ink)}
+.fb-kart-izgara{display:grid;grid-template-columns:repeat(5,1fr);gap:12px 8px}
+#flexa-building-studio .fb-kart-izgara button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;background:none;font-size:11px;line-height:1.2;color:var(--ink-2);text-align:center}
+.fb-kart-izgara i{display:block;width:46px;height:104px;border-radius:3px;background:center/100% 100% no-repeat;transition:transform .15s}
+.fb-kart-izgara i.fb-kart-bos{box-sizing:border-box;border:1.5px dashed #a9a9a5;background:none}
+#flexa-building-studio .fb-kart-izgara button:hover i{transform:translateY(-3px)}
+#flexa-building-studio .fb-kart-izgara button[aria-pressed=true]{font-weight:650;color:var(--ink)}
+#flexa-building-studio .fb-kart-izgara button[aria-pressed=true] i{box-shadow:0 0 0 3px #fff,0 0 0 5px #f2b300}
+#flexa-building-studio .fb-kart-butun{width:100%;min-height:38px;margin-top:14px;border-radius:var(--pill);background:var(--soft);font-size:13px;font-weight:600}
+#flexa-building-studio .fb-kart-butun:hover{background:var(--line)}
+.fb-kart button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+/* kart açıkken sağ menüde aynı seçenekler tekrar etmesin */
+.fb-kartli .fb-wall-editor>.fb-field,.fb-kartli .fb-wall-editor>.fb-wall-types,.fb-kartli .fb-wall-editor>.fb-panel-pick,.fb-kartli .fb-wall-editor>.fb-note,.fb-kartli [data-action=wall-face]{display:none!important}
+@media(max-width:700px){
+ .fb-canvas-wrap:has(.fb-kart:not([hidden])){z-index:30}
+ .fb-kart{position:fixed;left:0;right:0;top:auto;bottom:0;width:auto;border-radius:20px 20px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgb(0 0 0/.16)}
+ #flexa-building-studio .fb-kart-butun{min-height:46px}
+ .fb-kart-izgara i{width:36px;height:81px}
+}
+
+/* Üst çubuk (düzen A, 2026-12-14): solda siteye dönüş, sağda Aç · Yeni · Tasarımı kaydet */
+#flexa-building-studio .fb-header{gap:16px;padding:0 14px}
+.fb-header svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#flexa-building-studio .fb-don,#flexa-building-studio .fb-ust-dugme,#flexa-building-studio .fb-ust-kaydet{display:flex;align-items:center;gap:7px;height:38px;border-radius:var(--pill);font-size:14px;font-weight:550;white-space:nowrap;transition:background .15s}
+#flexa-building-studio .fb-don{padding:0 16px 0 11px;background:var(--soft);color:var(--ink)}
+#flexa-building-studio .fb-don:hover{background:var(--line)}
+.fb-don svg{transition:transform .2s}
+.fb-don:hover svg{transform:translateX(-3px)}
+.fb-project-actions{gap:2px}
+#flexa-building-studio .fb-ust-dugme{padding:0 14px 0 11px;color:var(--ink-2)}
+#flexa-building-studio .fb-ust-dugme:hover{background:var(--soft);color:var(--ink)}
+#flexa-building-studio .fb-ust-kaydet{margin-left:10px;padding:0 20px;background:var(--ink);color:var(--white)}
+#flexa-building-studio .fb-ust-kaydet:hover{background:#333}
+#flexa-building-studio .fb-header button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.fb-kisa{display:none}
+@media(prefers-reduced-motion:reduce){.fb-don:hover svg{transform:none}}
+@media(max-width:700px){
+ #flexa-building-studio .fb-header{gap:10px;padding:0 10px}
+ #flexa-building-studio .fb-don,#flexa-building-studio .fb-ust-dugme{width:44px;height:44px;padding:0;justify-content:center}
+ .fb-don span,.fb-ust-dugme span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #flexa-building-studio .fb-ust-kaydet{margin-left:6px;height:40px;padding:0 16px}
+ .fb-uzun{display:none}.fb-kisa{display:inline}
+}
+/* Bölüm başlıkları: genel sıfırlama kuralı (h3 margin 0) boşluğu eziyordu; seçim çerçevesi başlığa değmesin */
+#flexa-building-studio .fb-section-label{margin:0 0 14px}
+#flexa-building-studio .fb-wall-types+.fb-section-label{margin-top:26px}
+/* Çatı: Kapalı · Açık sekmesi; beyaz seçim iki seçenek arasında kayar (kullanıcı 2026-12-14) */
+.fb-roof-editor{margin-bottom:26px}
+.fb-cati{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:10px;background:#f1f0ed}
+.fb-cati::before{content:"";position:absolute;left:3px;top:3px;bottom:3px;width:calc(50% - 3px);border-radius:8px;background:var(--white);box-shadow:0 1px 3px rgb(0 0 0/.14);transition:transform .32s cubic-bezier(.32,.72,0,1)}
+.fb-cati.fb-cati-acik::before{transform:translateX(100%)}
+#flexa-building-studio .fb-cati button{position:relative;height:32px;border-radius:8px;background:none;font-size:13px;font-weight:500;color:var(--ink-2);transition:color .2s}
+#flexa-building-studio .fb-cati button:hover{color:var(--ink)}
+#flexa-building-studio .fb-cati button[aria-pressed=true]{font-weight:650;color:var(--ink)}
+#flexa-building-studio .fb-cati button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media(max-width:700px){#flexa-building-studio .fb-cati button{height:44px}}
+@media(prefers-reduced-motion:reduce){.fb-cati::before{transition:none}}
+/* Korkuluk panel kartında */
+.fb-kart-izgara i.fb-kart-korkuluk{background:linear-gradient(#222,#222) 0 56px/100% 3px no-repeat,linear-gradient(#222,#222) 0 100%/100% 3px no-repeat,repeating-linear-gradient(90deg,#222 0,#222 2px,transparent 2px,transparent 8.8px) 0 100%/100% 48px no-repeat,var(--soft)}
+/* Işık seçili kabinin, bant hepsinin: araya boşluk */
+.fb-isik{margin-bottom:28px}
+/* İç mekân ürünleri: gerçek ürün resimli kartlar, gruplu (2026-12-14) */
+.fb-piece-photo img{width:92%;height:auto;display:block;transition:transform .25s cubic-bezier(.32,.72,0,1);pointer-events:none}
+.fb-piece:hover .fb-piece-photo img{transform:scale(1.04)}
+#flexa-building-studio .fb-interior-catalogue+.fb-section-label{margin-top:28px}
+@media(prefers-reduced-motion:reduce){.fb-piece-photo img{transition:none}}
