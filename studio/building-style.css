@@ -461,8 +461,6 @@
 #flexa-building-studio .fb-cati button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media(max-width:700px){#flexa-building-studio .fb-cati button{height:44px}}
 @media(prefers-reduced-motion:reduce){.fb-cati::before{transition:none}}
-/* Korkuluk panel kartında */
-.fb-kart-izgara i.fb-kart-korkuluk{background:linear-gradient(#222,#222) 0 56px/100% 3px no-repeat,linear-gradient(#222,#222) 0 100%/100% 3px no-repeat,repeating-linear-gradient(90deg,#222 0,#222 2px,transparent 2px,transparent 8.8px) 0 100%/100% 48px no-repeat,var(--soft)}
 /* Işık seçili kabinin, bant hepsinin: araya boşluk */
 .fb-isik{margin-bottom:28px}
 /* İç mekân ürünleri: gerçek ürün resimli kartlar, gruplu (2026-12-14) */
@@ -486,3 +484,5 @@
 @media(max-width:700px){.fb-paylas{position:fixed;left:10px;right:10px;top:66px;width:auto;max-width:none}#flexa-building-studio .fb-paylas-satir button,#flexa-building-studio .fb-paylas-satir input{height:44px}}
 @media(prefers-reduced-motion:reduce){.fb-paylas{animation:none}}
 .fb-header:has(.fb-paylas:not([hidden])){z-index:60}
+/* Panel resimleri: ayakta duran gerçek ürün, iç mekân kartlarıyla aynı zemin (kullanıcı 2026-12-14) */
+#flexa-building-studio .fb-swatch-urun{background-color:var(--soft);box-shadow:none}
