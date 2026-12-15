@@ -4,7 +4,7 @@ import {doorLayout} from './door-layout.js';
 import {interiorSpec,unitId,INTERIOR_BASE} from './interior-units.js';
 import {adRenderGroups,groupTriangles} from './advertising.js';
 import {FITS,fitSolids} from './fit-outs.js';
-import {isTerrace,H,DOOR_TYPES,SLIDE_TRAVEL,isSliding,doorOpenings,stairEntrances,facadeSegments,dimensions,bounds,wallSegments,wallConfig,localFace,worldFace,isOpenDeck,postInset,landingEdges,panelAt,panelIndex,panelSpan,walkSegments,DECK_Y,lightOf,hasLid,PRINTS} from './building-model.js';
+import {isTerrace,H,DOOR_TYPES,SLIDE_TRAVEL,isSliding,doorOpenings,stairEntrances,facadeSegments,dimensions,bounds,wallSegments,wallConfig,localFace,worldFace,isOpenDeck,postInset,landingEdges,panelAt,panelIndex,panelSpan,walkSegments,DECK_Y,lightOf,hasLid,handleLeft,PRINTS} from './building-model.js';
 export function nearPlane(p,items){let uzak=Infinity;for(const o of items){const b=o.kind==='module'||o.kind==='stairs'?bounds(o):{minX:(o.x||0)-150,maxX:(o.x||0)+150,minZ:(o.z||0)-150,maxZ:(o.z||0)+150};uzak=Math.min(uzak,Math.hypot(Math.max(b.minX-p.x,0,p.x-b.maxX),Math.max(0,p.y-((o.level||0)+1)*H-110),Math.max(b.minZ-p.z,0,p.z-b.maxZ)));}
  return Math.max(1,Math.min(150,uzak*.12,p.y*.5));}   // p.y: kamera yere yakınken önündeki zemin kesilmesin
 export async function createBuildingScene(host,callbacks){
@@ -64,7 +64,7 @@ const e=4;koy(w,e,t,y0+e/2,cizgi);koy(w,e,t,y1-e/2,cizgi);koy(e,h,a+e/2,y,cizgi)
  const walls=facadeSegments(o,all),entries=stairEntrances(o,all),accent=new T.MeshStandardMaterial({color:settings.color||'#8d9877',roughness:.6});
  const acik=isOpenDeck(o),pw=postInset(o,'front'),pd=postInset(o,'left');   // yüzeydeki 2 mm boşluk: panel profiliyle çakışmasın
  if(!acik)for(const x of [b.minX+pw/2+.2,b.maxX-pw/2-.2])for(const z of [b.minZ+pd/2+.2,b.maxZ-pd/2-.2])box(g,pw,H-43.5,pd,x,y+20+(H-43.5)/2,z,dark,o.id);   // üst bandın altında biter (tasarımcıda 17–271 cm)
- if(!acik)for(const [face,ranges] of Object.entries(wallSegments(o,all)))for(const [a,end] of ranges){const along=face==='front'||face==='back',coord=face==='front'?b.maxZ-3:face==='back'?b.minZ+3:face==='left'?b.minX+3:b.maxX-3;box(g,along?end-a:7,23.5,along?7:end-a,along?(a+end)/2:coord,y+H-11.75,along?coord:(a+end)/2,band,o.id);}
+ if(!acik)for(const [face,ranges] of Object.entries(wallSegments(o,all)))for(const [a,end] of ranges){const along=face==='front'||face==='back',coord=face==='front'?b.maxZ-3.5:face==='back'?b.minZ+3.5:face==='left'?b.minX+3.5:b.maxX-3.5;box(g,along?end-a:7,23.5,along?7:end-a,along?(a+end)/2:coord,y+H-11.75,along?coord:(a+end)/2,band,o.id);}
  if(!o.open&&!isTerrace(o))tavanIsik(g,o);
  for(const [face,segments] of Object.entries(walls))for(const [a,end] of segments){const length=end-a,mid=(a+end)/2;if(length<2)continue;const x=face==='left'?b.minX+3:face==='right'?b.maxX-3:mid,z=face==='front'?b.maxZ-3:face==='back'?b.minZ+3:mid,alongX=face==='front'||face==='back';
  box(g,alongX?length:5,5,alongX?5:length,x,y+24,z,dark,o.id);
@@ -88,7 +88,8 @@ const e=4;koy(w,e,t,y0+e/2,cizgi);koy(w,e,t,y1-e/2,cizgi);koy(e,h,a+e/2,y,cizgi)
 
  if(o.id===selected&&settings.wallFace&&Number.isInteger(settings.wallPanel))panelIsaret(g,o,worldFace(o,settings.wallFace),settings.wallPanel,secRenk,secCizgi);
  else if(o.id===selected&&settings.wallFace){const face=worldFace(o,settings.wallFace);for(const [a,end] of [Number.isInteger(settings.wallPanel)?panelSpan(o,face,settings.wallPanel):face==='front'||face==='back'?[b.minX,b.maxX]:[b.minZ,b.maxZ]]){const along=face==='front'||face==='back',coord=face==='front'?b.maxZ+1:face==='back'?b.minZ-1:face==='left'?b.minX-1:b.maxX+1;const points=along?[[a,y+27,coord],[end,y+27,coord],[end,y+H-24,coord],[a,y+H-24,coord],[a,y+27,coord]]:[[coord,y+27,a],[coord,y+27,end],[coord,y+H-24,end],[coord,y+H-24,a],[coord,y+27,a]];const geometry=new T.BufferGeometry().setFromPoints(points.map(p=>new T.Vector3(...p)));const frame=new T.Line(geometry,new T.LineBasicMaterial({color:'#e4ac20',depthTest:false}));frame.renderOrder=15;g.add(frame);}}
- if(!settings.cutaway&&hasLid(o))box(g,w,12,d,o.x,y+H-6,o.z,dark,o.id);
+ if(!settings.cutaway&&hasLid(o)){   // kapak bantlı yüzlerde yarım cm içeride, üstü yarım cm yukarıda: bantla aynı düzleme düşüp titremesin; komşuya bakan yüzde boşluk kalmaz
+  const s=wallSegments(o,all),ic=f=>s[f].length?.5:0,x0=b.minX+ic('left'),x1=b.maxX-ic('right'),z0=b.minZ+ic('back'),z1=b.maxZ-ic('front');box(g,x1-x0,12,z1-z0,(x0+x1)/2,y+H-5.5,(z0+z1)/2,dark,o.id);}
  }
  function stairs(o){const g=new T.Group();g.userData.itemId=o.id;g.position.set(o.x,o.level*H,o.z);g.rotation.y=o.rotation*Math.PI/180;objects.add(g);
  // Reference-style straight stair: closed solid steps between flat plate stringers, the module railing profile
@@ -129,13 +130,18 @@ const e=4;koy(w,e,t,y0+e/2,cizgi);koy(w,e,t,y1-e/2,cizgi);koy(e,h,a+e/2,y,cizgi)
    for(const mesh of meshes){const base=along?mesh.position.x:mesh.position.z;if(!preview)slideLeaves.push({mesh,axis:along?'x':'z',base,shift,id:o.id});mesh.position[along?'x':'z']=base+shift*t*t*(3-2*t);}}
   return;}
  // Kapı (tek kanat): kabin detayındaki gibi tasarımcının kapı paneli (paneller.glb pan-kapi), bir panel yuvası; içeride gezerken açıkken çizimle
- if(!preview&&!walk?.openDoors.has(o.id)&&panelKoy(g,'kapi',end-start,H-50,along?center:coord,o.level*H+26.5,along?coord:center,face,o,null))return;
+ // silüet de aynı model: bırakınca kulp yer değiştirmesin (kullanıcı 2026-12-14)
+ const solda=handleLeft(o),model=kabin()['pan-kapi'];
+ if(model&&(preview||!walk?.openDoors.has(o.id))){const p=model.clone(true),b=model.userData.boy;p.scale.set((solda?1:-1)*(end-start)/b.x,(H-50)/b.y,100);p.rotation.y=YUZ_ACI[face];p.position.set(along?center:coord,o.level*H+26.5,along?coord:center);
+  p.traverse(m=>{if(!m.isMesh)return;if(preview){m.material=m.material===glass?paneMat:frame;m.castShadow=false;m.renderOrder=40;}else{m.userData.id=o.id;m.userData.detail='user-door';pickMeshes.push(m);}});g.add(p);return;}
+ // model yüklenene dek ve gezintide açıkken çizim; kulp ve menteşe modelle aynı tarafta (dışarıdan sol, dünya ekseninde ön ve sol yüzde küçük uç)
+ const kulpBasta=solda===(face==='front'||face==='left');
  for(const t of [start+2,end-2])part(4,height,6,t,bottom+height/2);part(end-start,5,6,center,bottom+height-2.5);
  const layout=doorLayout(end-start),isOpen=!preview&&!!walk?.openDoors.has(o.id);
- if(isOpen){const leaves=layout.leaves===2?[[start+3,(end-start)/2-5],[end-3,(end-start)/2-5]]:[[o.hinge==='left'?end-3:start+3,end-start-6]];for(const [hinge,width] of leaves){part(1.6,height-7,width,hinge,bottom+(height-5)/2,width/2+4,paneMat);part(2.2,height-7,3,hinge,bottom+(height-5)/2,width+3);}return;}
+ if(isOpen){const leaves=layout.leaves===2?[[start+3,(end-start)/2-5],[end-3,(end-start)/2-5]]:[[kulpBasta?end-3:start+3,end-start-6]];for(const [hinge,width] of leaves){part(1.6,height-7,width,hinge,bottom+(height-5)/2,width/2+4,paneMat);part(2.2,height-7,3,hinge,bottom+(height-5)/2,width+3);}return;}
  for(const p of layout.panels)part(p.end-p.start-5,height-7,1.2,center+(p.start+p.end)/2,bottom+(height-5)/2,0,paneMat);
  if(layout.leaves===2)part(3,height-5,5,center,bottom+(height-5)/2);
- for(const offset of layout.handles)part(2.2,32,5,center+(layout.leaves===1&&o.hinge==='left'?-offset:offset),o.level*H+126,7.5);
+ for(const offset of layout.handles)part(2.2,32,5,center+(layout.leaves===1&&kulpBasta?-offset:offset),o.level*H+126,7.5);
  }
  // İç mekân ürünleri: tasarımcının modelleri; her biri ilk kullanıldığında yüklenir, kopyalar aynı geometri ve malzemeyi paylaşır
  const urunler=new Map();

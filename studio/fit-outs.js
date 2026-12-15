@@ -70,6 +70,6 @@ export function systemItems(id,code){
  const host={id:id+'-1',kind:'module',size:f.size,x:0,z:f.hostZ||0,level:0,rotation:0,floor:f.floor||'oak',walls:f.walls?JSON.parse(JSON.stringify(f.walls)):{front:{type:f.front},back:{type:'solid',color:'#e7e1d6'},left:{type:'glass'},right:{type:'glass'}},fit:{id,packs:parseCode(id,code)}};
  const door=f.door===undefined?[]:[{id:id+'-door',kind:'door',hostId:host.id,face:'front',doorType:f.doorType||'single',offset:f.door,hinge:'right',size:f.size,x:0,z:0,level:0,rotation:0}];
  if(id==='kafe-teras'||id==='kafe-cati'){const m=(i,z,o={})=>({id:id+'-'+i,kind:'module',size:480,x:0,z,level:0,rotation:0,floor:'oak',walls:{front:{type:'glass'},back:{type:'glass'},left:{type:'glass'},right:{type:'glass'}},...o}),rail=Object.fromEntries(['front','back','left','right'].map(k=>[k,{type:'railing'}]));
-  return [host,...door,m(2,-120),m(3,120,{level:1,floor:'oak',walls:rail,...(id==='kafe-cati'?{open:true}:{pergola:true})}),m(4,-120,{level:1,floor:'oak',walls:rail,pergola:true}),{id:id+'-stairs',kind:'stairs',size:480,x:295,z:id==='kafe-cati'?115:362.5,level:0,rotation:0}];}
+  return [host,...door,m(2,-120),m(3,120,{level:1,floor:'oak',walls:rail,...(id==='kafe-cati'?{open:true}:{})}),m(4,-120,{level:1,floor:'oak',walls:rail}),{id:id+'-stairs',kind:'stairs',size:480,x:295,z:id==='kafe-cati'?115:362.5,level:0,rotation:0}];}
  return [host,...door];
 }

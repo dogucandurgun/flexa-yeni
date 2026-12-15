@@ -1,6 +1,6 @@
 // Empty cabins opened from the FLEXA site (Kabinler page) with ?kabin=<id>. Ids match site-yeni/src/i18n/kabinler.ts.
 const m=(id,size,x,z,o={})=>({id,kind:'module',size,x,z,level:0,rotation:0,floor:'oak',walls:{front:{type:'glass'},back:{type:'glass'},left:{type:'glass'},right:{type:'glass'}},...o});
-const cati=(id,size,x,z,o={})=>m(id,size,x,z,{level:1,floor:'oak',walls:Object.fromEntries(['front','back','left','right'].map(f=>[f,{type:'railing'}])),...(o.open?{}:{pergola:true}),...o});
+const cati=(id,size,x,z,o={})=>m(id,size,x,z,{level:1,floor:'oak',walls:Object.fromEntries(['front','back','left','right'].map(f=>[f,{type:'railing'}])),...o});
 const st=(id,x,z,rotation)=>({id,kind:'stairs',size:480,x,z,level:0,rotation});
 const d=(hostId,doorType,offset=0)=>({id:hostId+'-door',kind:'door',hostId,face:'front',doorType,offset,hinge:'right',size:480,x:0,z:0,level:0,rotation:0});
 export const CABINS={
@@ -21,7 +21,7 @@ export const CABINS={
  'court-roof':{name:'FLEXA Court Roof',items:()=>[m('c1',600,-420,120,{rotation:90}),m('c2',240,-420,-300),m('c3',600,0,-300),m('c4',240,420,-300),m('c5',600,420,120,{rotation:270}),cati('t2',240,-420,-300,{open:true,floor:'pvc'}),cati('t3',600,0,-300,{open:true,floor:'pvc'}),cati('t4',240,420,-300,{open:true,floor:'pvc'}),st('s1',232.5,-475,90),st('s2',-232.5,-475,270)]},
  // Loft Corner: L planın tamamının üstünde pergolalı teras, sağda dış merdiven (aynı dosya)
  'loft-corner':{name:'FLEXA Loft Corner',items:()=>[m('c1',600,300,120,{rotation:270}),m('c2',240,300,-300),m('c3',600,-120,-300),cati('t1',600,300,120,{rotation:270}),cati('t2',240,300,-300),cati('t3',600,-120,-300),st('s1',475,-187.5,0),d('c1','slide'),d('c3','slide')]},
- 'iki-katli':{name:'İki katlı kurulum',items:()=>[m('c1',480,0,120),m('c2',480,0,-120),m('c3',480,0,-120,{level:1,walls:{front:{type:'glass',split:true},back:{type:'glass'},left:{type:'glass'},right:{type:'glass'}}}),m('c4',480,0,120,{level:1,floor:'oak',pergola:true,walls:Object.fromEntries(['front','back','left','right'].map(f=>[f,{type:'railing'}]))}),d('c1','slide2'),d('c3','slide2'),{id:'c-stairs',kind:'stairs',size:480,x:295,z:362.5,level:0,rotation:0}]}};
+ 'iki-katli':{name:'İki katlı kurulum',items:()=>[m('c1',480,0,120),m('c2',480,0,-120),m('c3',480,0,-120,{level:1,walls:{front:{type:'glass',split:true},back:{type:'glass'},left:{type:'glass'},right:{type:'glass'}}}),m('c4',480,0,120,{level:1,floor:'oak',walls:Object.fromEntries(['front','back','left','right'].map(f=>[f,{type:'railing'}]))}),d('c1','slide2'),d('c3','slide2'),{id:'c-stairs',kind:'stairs',size:480,x:295,z:362.5,level:0,rotation:0}]}};
 // Terrace: pergola yalnız arka modülün üstünde, ön modülün çatısı açık teras; merdiven arka terasa çıkar (tasarımcının KABINLER.skp'si, 2026-12-14)
 CABINS.terrace={name:'FLEXA Terrace',items:()=>[m('c1',480,0,120),m('c2',480,0,-120),cati('c3',480,0,120,{open:true}),cati('c4',480,0,-120),d('c1','slide2'),st('c-stairs',295,115,0)]};
 // FLEXA Loft kaldırıldı (kullanıcı 2026-12-09); iki-katli şablonu duruyor
