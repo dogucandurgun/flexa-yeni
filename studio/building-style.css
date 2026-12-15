@@ -486,3 +486,36 @@
 .fb-header:has(.fb-paylas:not([hidden])){z-index:60}
 /* Panel resimleri: ayakta duran gerçek ürün, iç mekân kartlarıyla aynı zemin (kullanıcı 2026-12-14) */
 #flexa-building-studio .fb-swatch-urun{background-color:var(--soft);box-shadow:none}
+/* Telefon (kullanıcı 2026-12-16): sayfa bütün olarak kaymaz — üstte çubuk, ortada sabit 3D sahne, altta yalnız panel kayar.
+   Önceden sayfa kayınca sahne yukarı kaçıyor, sahnedeki araç çubuğu başlığın üstüne biniyordu. */
+@media(max-width:700px){
+ #flexa-building-studio{height:100vh;height:100dvh;min-height:0;overflow:hidden;grid-template-rows:56px minmax(0,1fr)}
+ .fb-header{position:relative}
+ .fb-main{grid-template-rows:minmax(300px,50dvh) minmax(0,1fr);min-height:0}
+ .fb-workspace{height:auto;min-height:0}
+ .fb-sidebar{min-height:0;overflow:hidden}
+ .fb-library,.fb-inspector{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+ .fb-sidebar-tabs{position:static}
+ .fb-summary{position:static;padding:10px 16px max(10px,env(safe-area-inset-bottom))}
+}
+/* Telefon: sahne kontrolleri tek sırada, altta (Görünüm + geri al solda, araçlar sağda) — kabini örtmesin (kullanıcı 2026-12-16) */
+@media(max-width:700px){
+ .fb-view-tools{bottom:12px!important;left:10px;gap:6px}
+ .fb-bottom-tools{left:auto!important;right:10px!important;bottom:12px;justify-content:flex-end}
+ .fb-history{height:42px}
+ #flexa-building-studio .fb-view-trigger{height:42px}
+ #flexa-building-studio .fb-tool-switch button{padding:9px}
+ .fb-message{bottom:64px}
+}
+/* Telefon: panel tutamacı (Apple tarzı alt sayfa) — dokununca panel büyür, sahne küçülür; sahneye dokununca geri döner */
+.fb-tutamac{display:none}
+@media(max-width:700px){
+ #flexa-building-studio .fb-tutamac{display:flex;justify-content:center;align-items:center;width:100%;height:20px;padding:0;margin:0;background:var(--white);border-radius:0;flex-shrink:0;cursor:pointer}
+ .fb-tutamac i{display:block;width:36px;height:5px;border-radius:3px;background:#d4d4d4;transition:background .15s}
+ .fb-tutamac:active i{background:#a8a8a8}
+ .fb-main{transition:grid-template-rows .35s cubic-bezier(.32,.72,0,1)}
+ .fb-panel-buyuk .fb-main{grid-template-rows:minmax(200px,30dvh) minmax(0,1fr)}
+ .fb-sidebar-tabs{padding-top:0}
+ #flexa-building-studio .fb-sidebar-tabs button{padding:10px 0 12px}
+}
+@media(max-width:700px) and (prefers-reduced-motion:reduce){.fb-main{transition:none}}

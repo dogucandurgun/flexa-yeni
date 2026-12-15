@@ -350,3 +350,10 @@ if(openedSystem){if(beforeSystem)history.push(beforeSystem);selected=project.ite
 if(paylasimMesaj)notify(paylasimMesaj);else if(paylasimMesaj===false)notify('Bu link eksik ya da bozuk. Gönderen kişiden yeni bir link isteyin.',true);
 try{const {createBuildingScene}=await import('./building-scene.js');engine=await createBuildingScene($('.fb-scene'),{});$('[data-out=engine]').textContent='3D bina · sürükle ve yerleştir';render();engine.element.tabIndex=0;engine.fit();}catch(err){console.warn('FLEXA 3D unavailable',err);engine=fallbackScene($('.fb-scene'));$('[data-out=engine]').textContent='2D kat planı · sürükle-bırak aktif';view='plan';render();engine.element.tabIndex=0;engine.fit();notify('3D bu ortamda açılamadı. Kat planında modülleri ve merdivenleri sürükleyerek düzenleyebilirsiniz.');}
 
+
+// Telefon: alt panel büyür / küçülür (kullanıcı 2026-12-16) — tutamaca dokununca, panel aşağı kaydırılınca büyür; sahneye dokununca küçülür
+{const tut=root.querySelector('.fb-tutamac'),dar=typeof matchMedia==='function'?matchMedia('(max-width:700px)'):{matches:false};const ayarla=ac=>{if(!dar.matches)ac=false;root.classList.toggle('fb-panel-buyuk',ac);tut?.setAttribute('aria-expanded',String(ac));tut?.setAttribute('aria-label',ac?'Paneli küçült':'Paneli büyüt');};
+ tut?.addEventListener('click',()=>ayarla(!root.classList.contains('fb-panel-buyuk')));
+ for(const p of root.querySelectorAll('.fb-library,.fb-inspector'))p.addEventListener('scroll',()=>{if(p.scrollTop>40&&!root.classList.contains('fb-panel-buyuk'))ayarla(true);},{passive:true});
+ root.querySelector('.fb-scene')?.addEventListener('pointerdown',()=>{if(root.classList.contains('fb-panel-buyuk'))ayarla(false);});
+ dar.addEventListener?.('change',()=>ayarla(false));}
