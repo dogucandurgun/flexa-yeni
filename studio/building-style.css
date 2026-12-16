@@ -513,9 +513,27 @@
  #flexa-building-studio .fb-tutamac{display:flex;justify-content:center;align-items:center;width:100%;height:20px;padding:0;margin:0;background:var(--white);border-radius:0;flex-shrink:0;cursor:pointer}
  .fb-tutamac i{display:block;width:36px;height:5px;border-radius:3px;background:#d4d4d4;transition:background .15s}
  .fb-tutamac:active i{background:#a8a8a8}
- .fb-main{transition:grid-template-rows .35s cubic-bezier(.32,.72,0,1)}
+ .fb-main{transition:none}   /* panel büyüyüp küçülürken sahne her karede yeniden boyutlanıp silikleşiyordu (kullanıcı 2026-12-16): geçiş anlık */
  .fb-panel-buyuk .fb-main{grid-template-rows:minmax(200px,30dvh) minmax(0,1fr)}
  .fb-sidebar-tabs{padding-top:0}
  #flexa-building-studio .fb-sidebar-tabs button{padding:10px 0 12px}
 }
 @media(max-width:700px) and (prefers-reduced-motion:reduce){.fb-main{transition:none}}
+
+/* dokunmatik gezinti (kullanıcı 2026-12-16): kapı istemi tuş göstermez, kendisi dokunulan düğme; ayrı Kapı düğmesi kalkar (yalnız kapı yanındayken görünür) */
+@media(pointer:coarse){#flexa-building-studio .fb-walk-prompt{pointer-events:auto;cursor:pointer;padding:12px 20px;font-size:15px;top:auto;bottom:148px}#flexa-building-studio .fb-walk-prompt kbd{display:none}#flexa-building-studio .fb-walk-actions [data-walk-act=door]{display:none}}
+@media(pointer:coarse){#flexa-building-studio .fb-context-menu small{display:none}}
+/* telefonda adım açıklamaları ve not satırları gizli: başlık ve kartlar yeter (kullanıcı 2026-12-16) */
+@media(max-width:700px){#flexa-building-studio .fb-help,#flexa-building-studio .fb-note{display:none}}
+/* mobil gezinti: Zıpla / Eğil düğmeleri gösterilmez (kullanıcı 2026-12-16) */
+@media(pointer:coarse){#flexa-building-studio .fb-walk-actions{display:none!important}}
+/* dokunmatik: basılı tutarken (gezintide yürürken, sahnede sürüklerken) iOS metin seçip "Kopyala" balonu açıyordu (kullanıcı 2026-12-16); yazı alanları hariç seçim ve uzun basma menüsü kapalı */
+@media(pointer:coarse){#flexa-building-studio,#flexa-building-studio *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}#flexa-building-studio input,#flexa-building-studio textarea,#flexa-building-studio [contenteditable=true]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}}
+/* mobil gezinti: kat seçici (Zemin · 1. kat) gösterilmez — "katı yazma hiç gerek yok" (kullanıcı 2026-12-16); katlar arası merdivenle */
+@media(pointer:coarse){#flexa-building-studio .fb-walk-levels{display:none!important}}
+/* sürüklerken bilgi satırı yalnız bir sorun varsa görünür; koordinat / kat yazısı yok (kullanıcı 2026-12-16) */
+#flexa-building-studio .fb-drag-hint:not(.fb-invalid){display:none!important}
+/* telefonda iç mekân: her grup tek sıra, sağa kaydırılır; ölçü satırı yok (kullanıcı 2026-12-16) */
+@media(max-width:700px){#flexa-building-studio .fb-interior-catalogue{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:16px;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}#flexa-building-studio .fb-interior-catalogue::-webkit-scrollbar{display:none}#flexa-building-studio .fb-interior-catalogue .fb-piece{flex:0 0 38%;scroll-snap-align:start}#flexa-building-studio .fb-interior-catalogue.fb-kayiyor{scroll-snap-type:none}#flexa-building-studio .fb-interior-catalogue .fb-piece small{display:none}}
+/* konum kutuları (X / Z cm) telefonda yok: yer sürükleyerek verilir (kullanıcı 2026-12-16: koordinat yazısı çıkmasın) */
+@media(max-width:700px){#flexa-building-studio .fb-xy{display:none}}
