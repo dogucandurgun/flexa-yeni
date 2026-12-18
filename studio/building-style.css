@@ -537,3 +537,385 @@
 @media(max-width:700px){#flexa-building-studio .fb-interior-catalogue{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:16px;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}#flexa-building-studio .fb-interior-catalogue::-webkit-scrollbar{display:none}#flexa-building-studio .fb-interior-catalogue .fb-piece{flex:0 0 38%;scroll-snap-align:start}#flexa-building-studio .fb-interior-catalogue.fb-kayiyor{scroll-snap-type:none}#flexa-building-studio .fb-interior-catalogue .fb-piece small{display:none}}
 /* konum kutuları (X / Z cm) telefonda yok: yer sürükleyerek verilir (kullanıcı 2026-12-16: koordinat yazısı çıkmasın) */
 @media(max-width:700px){#flexa-building-studio .fb-xy{display:none}}
+/* Telefon, PAX tarzı (kullanıcı 2026-12-18) — adım 1: üst çubuk yok; sahnenin üstünde solda geri + yeni (yuvarlak), sağda Paylaş · Teklif al hapı */
+.fb-ust-teklif{display:none}
+@media(max-width:700px){
+ #flexa-building-studio{grid-template-rows:minmax(0,1fr)}   /* başlık akıştan çıktı: tek satır, sahne en üstten başlar */
+ .fb-start-guide{top:calc(50% + 28px)}   /* üstteki düğmelerin altında kalsın */
+ #flexa-building-studio .fb-walk-button{top:66px;right:10px}
+ #flexa-building-studio .fb-header{position:absolute;top:0;left:0;right:0;z-index:25;height:auto;padding:10px;gap:8px;background:none;border:0;pointer-events:none}
+ .fb-identity{display:none}
+ .fb-project-actions{display:contents}
+ #flexa-building-studio .fb-don,#flexa-building-studio .fb-ust-dugme{order:1;width:42px;height:42px;border-radius:50%;background:var(--white);color:var(--ink);box-shadow:0 1px 6px rgb(0 0 0/.12);pointer-events:auto}
+ .fb-paylas-alan{order:2;margin-left:auto;display:flex;align-items:center;gap:2px;height:46px;padding:4px;border-radius:var(--pill);background:var(--white);box-shadow:0 1px 6px rgb(0 0 0/.12);pointer-events:auto}
+ #flexa-building-studio .fb-ust-paylas{margin:0;height:38px;padding:0 12px 0 10px;background:none;color:var(--ink)}
+ #flexa-building-studio .fb-ust-paylas:hover{background:var(--soft)}
+ #flexa-building-studio .fb-ust-teklif{display:flex;align-items:center;height:38px;padding:0 16px;border-radius:var(--pill);background:#F2B300;color:#141414;font-size:14px;font-weight:650;white-space:nowrap}
+ #flexa-building-studio .fb-ust-teklif:active{background:#FFC61A}
+}
+/* Telefon, PAX tarzı — adım 2: sahne düğmeleri. Solda İçeride gez (siyah) + Görünüm (yuvarlak), sağ altta geri al / yinele,
+   Seç · Taşı · Panel · Döndür sağ kenarda dikey (araçlar kalır: kullanıcı 2026-12-14) */
+.fb-secim-kapat{display:none}
+@media(max-width:700px){
+ .fb-main{grid-template-rows:minmax(300px,58dvh) minmax(0,1fr)}
+ #flexa-building-studio .fb-walk-button{top:auto;right:auto;left:10px;bottom:12px;width:44px;height:44px;border-radius:50%}
+ .fb-view-tools{left:62px!important;right:10px;bottom:12px!important;pointer-events:none}
+ .fb-view-tools>*{pointer-events:auto}
+ #flexa-building-studio .fb-view-trigger{width:44px;height:44px;padding:0;justify-content:center;border-radius:50%}
+ #flexa-building-studio .fb-view-trigger .fb-view-badges,#flexa-building-studio .fb-view-trigger .fb-view-chevron{display:none}
+ .fb-history{margin-left:auto;height:44px}
+ .fb-bottom-tools{top:68px;bottom:auto!important;right:10px!important;left:auto!important}
+ .fb-tool-switch{flex-direction:column}
+ #flexa-building-studio .fb-tool-switch button{width:44px;height:44px;padding:0;justify-content:center}
+ .fb-tool-divider{display:none}
+ .fb-site-chip{bottom:54px}
+}
+/* adım 3: alt panel — sekme ve alt satır yok; adımlar çip, bölüm başlığı "‹ Başlık", seçili parçada başlık + kapat */
+@media(max-width:700px){
+ .fb-sidebar-tabs,.fb-summary,.fb-step-nav,.fb-step-eyebrow,.fb-part-picker{display:none!important}
+ .fb-library,.fb-inspector{padding:6px 16px 20px}
+ .fb-category-menu .fb-panel-title{font-size:15px;font-weight:600;letter-spacing:0;margin:4px 0 12px}
+ .fb-steps{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+ .fb-steps li{border:0}
+ #flexa-building-studio .fb-steps button,#flexa-building-studio .fb-objects-link{width:auto;min-height:44px;padding:0 18px;gap:8px;border-radius:var(--pill);background:#f1f0ed;font-size:14px}
+ #flexa-building-studio .fb-steps button:active,#flexa-building-studio .fb-objects-link:active{background:var(--line)}
+ #flexa-building-studio .fb-steps button:hover strong,#flexa-building-studio .fb-objects-link:hover strong{text-decoration:none}
+ .fb-steps strong,.fb-objects-link strong{font-size:14px;font-weight:600;white-space:nowrap}
+ .fb-steps .fb-step-icon,.fb-steps .fb-step-chevron,.fb-objects-link .fb-step-icon,.fb-objects-link .fb-step-chevron{display:none}
+ #flexa-building-studio .fb-objects-link{margin-top:8px;border:0!important;display:inline-flex}
+ .fb-category-content{position:relative;display:block}
+ #flexa-building-studio .fb-category-back{position:absolute;left:-10px;top:0;width:40px;height:40px;padding:0;margin:0;justify-content:center;font-size:0;border-radius:50%}
+ .fb-category-back svg{width:22px;height:22px}
+ #flexa-building-studio .fb-category-content>.fb-panel-title{margin:0 0 12px;padding-left:30px;font-size:18px;line-height:40px}
+ #flexa-building-studio .fb-category-content>section{margin-top:0;padding-top:0}
+ .fb-property-heading{display:flex;align-items:center;gap:8px;margin:4px 0 14px}
+ .fb-property-heading [data-out=selected-kind]{display:none}
+ .fb-property-heading strong{flex:1;font-size:18px}
+ #flexa-building-studio .fb-secim-kapat{display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin-right:-4px;border-radius:50%;background:#f1f0ed}
+ .fb-secim-kapat svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+}
+/* telefon: modül, kapı, merdiven kartları da iç mekân gibi yana kayan tek sıra (PAX'ta ürünler tek sırada) */
+@media(max-width:700px){#flexa-building-studio .fb-category-content .fb-product-grid{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:16px;margin:0 -16px;padding:4px 16px;scrollbar-width:none}#flexa-building-studio .fb-category-content .fb-product-grid::-webkit-scrollbar{display:none}#flexa-building-studio .fb-category-content .fb-product-grid .fb-piece{flex:0 0 38%;scroll-snap-align:start}#flexa-building-studio .fb-category-content .fb-product-grid.fb-kayiyor{scroll-snap-type:none}#flexa-building-studio .fb-category-content .fb-product-grid .fb-piece small{display:none}
+ .fb-canvas-wrap:has(.fb-start-guide:not([hidden])) .fb-bottom-tools{display:none}}
+/* Telefon, Apple tarzı (kullanıcı 2026-12-18: "sahne en büyük olacak, gerekirse menüler sağa kaysın"; yalnız telefon, bilgisayar aynı):
+   alt panel içeriği kadar (en çok %46), sahne kalan her yeri alır; adım çipleri tek sıra, yana kayar; başlık yazısı yok */
+@media(max-width:700px){
+ .fb-main,.fb-panel-buyuk .fb-main{grid-template-rows:minmax(0,1fr) auto}
+ .fb-sidebar{max-height:46dvh}
+ .fb-panel-buyuk .fb-sidebar{max-height:72dvh}
+ .fb-library,.fb-inspector{flex:1 1 auto;min-height:0;padding:4px 16px max(12px,env(safe-area-inset-bottom))}
+ .fb-category-menu .fb-panel-title{display:none}
+ .fb-category-menu{display:flex;align-items:center;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;margin:0 -16px;padding:2px 16px 4px;scrollbar-width:none}
+ .fb-category-menu::-webkit-scrollbar{display:none}
+ .fb-category-menu nav{flex:none}
+ .fb-steps{flex-wrap:nowrap}
+ #flexa-building-studio .fb-objects-link{flex:none;margin-top:0}
+}
+/* Telefon (kullanıcı 2026-12-18): Düzenle'de panel türleri yok — sahnedeki Panel aracı (dokun, alttan kart) aynı işi yapıyor.
+   Yerine "Panelleri değiştir" (Panel aracını açar); baskı görseli ve "Tüm duvarlara uygula" yalnız Lightbox / baskılı panelde */
+.fb-panel-araci{display:none}
+@media(max-width:700px){
+ .fb-wall-editor>.fb-field,.fb-wall-editor>.fb-panel-pick,.fb-wall-editor>.fb-wall-types,.fb-wall-editor>.fb-note,.fb-wall-editor>[data-action=wall-face]{display:none!important}
+ #flexa-building-studio .fb-wall-editor:not(:has(.fb-wall-image:not([hidden])))>[data-action=wall-all]{display:none!important}
+ .fb-panel-buyuk .fb-bottom-tools,.fb-panel-buyuk .fb-view-tools,.fb-panel-buyuk .fb-walk-button{display:none!important}   /* panel büyükken sahne kısa: araçlar birbirine binmesin; sahneye dokununca panel küçülür, araçlar döner */
+ .fb-wall-editor{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
+ .fb-wall-editor>*{flex:1 1 100%}
+ #flexa-building-studio .fb-wall-editor>.fb-section-label{flex:0 1 auto;margin:0}
+ #flexa-building-studio .fb-panel-araci{flex:0 0 auto;display:flex;align-items:center;gap:4px;height:40px;padding:0 10px 0 16px;border-radius:var(--pill);background:#f1f0ed;font-size:14px;font-weight:600}
+ .fb-panel-araci svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+}
+/* Telefon (kullanıcı 2026-12-18): Düzenle'de Döndür · Kopyala · Modül boyu yok — döndürme sahnedeki araç şeridinde */
+@media(max-width:700px){#flexa-building-studio .fb-transform-fields{display:none!important}}
+/* ===== Telefon arayüzü, sıfırdan (kullanıcı 2026-12-18; yalnız ≤700px, bilgisayar aynı) =====
+   Sahne tam ekran ve hiç yeniden boyutlanmaz; alt sayfa sahnenin üstüne kayarak gelir (+ Ekle ya da seçili parça), kapanınca iner.
+   Altta tek sıra: İçeride gez · + Ekle · Görünüm. Geri al / yinele sağ üstte, Teklif hapının altında. */
+.fb-ekle-dugme{display:none}
+@media(max-width:700px){
+ .fb-main,.fb-panel-buyuk .fb-main{position:relative;grid-template-rows:minmax(0,1fr)}
+ .fb-sidebar{position:absolute;left:0;right:0;bottom:0;z-index:40;max-height:56dvh;border:0!important;border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgb(0 0 0/.14);transform:translateY(105%);visibility:hidden;transition:transform .42s cubic-bezier(.32,.72,0,1),visibility 0s .42s}
+ .fb-sayfa .fb-sidebar{transform:none;visibility:visible;transition:transform .42s cubic-bezier(.32,.72,0,1),visibility 0s}
+ .fb-panel-buyuk .fb-sidebar{max-height:82dvh}
+ .fb-main:has(.fb-kart:not([hidden])) .fb-sidebar{transform:translateY(105%);visibility:hidden}
+ #flexa-building-studio .fb-tutamac{height:22px;border-radius:20px 20px 0 0}
+ /* ekleme sayfası: çipler hep üstte (seçili olan koyu), bölüm başlığı ve geri oku yok */
+ #flexa-building-studio.fb-sayfa-ekle .fb-category-menu,#flexa-building-studio.fb-sayfa-ekle .fb-category-menu[hidden]{display:flex!important;margin-bottom:12px}
+ .fb-sayfa-ekle .fb-category-back,.fb-sayfa-ekle .fb-category-content>.fb-panel-title{display:none!important}
+ #flexa-building-studio .fb-steps button.fb-secili,#flexa-building-studio .fb-objects-link.fb-secili{background:var(--ink);color:var(--white)}
+ #flexa-building-studio .fb-objects-link.fb-secili .fb-step-count{color:var(--white)}
+ /* alt sıra */
+ #flexa-building-studio .fb-ekle-dugme{display:flex;align-items:center;gap:8px;position:absolute;left:50%;bottom:20px;z-index:12;height:52px;padding:0 26px 0 22px;border-radius:var(--pill);background:var(--ink);color:var(--white);font-size:16px;font-weight:650;box-shadow:0 6px 20px rgb(0 0 0/.18);transform:translateX(-50%);transition:opacity .2s,transform .2s}
+ .fb-ekle-dugme svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+ #flexa-building-studio .fb-ekle-dugme:active{transform:translateX(-50%) scale(.96)}
+ #flexa-building-studio .fb-walk-button{left:16px;bottom:24px;width:46px;height:46px}
+ .fb-view-tools{left:auto!important;right:16px!important;bottom:24px!important}
+ #flexa-building-studio .fb-view-trigger{width:46px;height:46px}
+ .fb-history{position:fixed;top:66px;right:10px;margin:0;height:42px}
+ .fb-bottom-tools{top:118px}
+ .fb-message{bottom:90px!important}
+ .fb-sayfa .fb-ekle-dugme,.fb-sayfa .fb-walk-button,.fb-sayfa .fb-view-menu{opacity:0;pointer-events:none}
+ .fb-walk-button,.fb-view-tools{transition:opacity .2s}
+}
+/* Telefon arayüzü 3: seçili parça — sayfanın üstünde yüzen kısayol şeridi (Döndür · Kopyala · Sil), kabinde ayar çipleri
+   (Paneller · Zemin · Işık · Çatı · Bant; dokununca yalnız o bölüm açılır). Taşımak: seçili parçayı sürükle. */
+.fb-ozellik,.fb-kisayol{display:none}
+@media(max-width:700px){
+ .fb-sidebar{overflow:visible}
+ .fb-secim .fb-bottom-tools{display:none}
+ #flexa-building-studio.fb-secim .fb-kisayol{display:flex;position:absolute;left:50%;top:-64px;transform:translateX(-50%);gap:2px;padding:4px;border-radius:18px;background:rgb(20 20 20/.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 24px rgb(0 0 0/.2)}
+ #flexa-building-studio .fb-kisayol button{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:64px;height:48px;justify-content:center;border-radius:14px;color:var(--white);font-size:11px;font-weight:600}
+ #flexa-building-studio .fb-kisayol button:active{background:rgb(255 255 255/.14)}
+ .fb-kisayol svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+ #flexa-building-studio .fb-delete{display:none}
+ /* kabin ayar çipleri */
+ .fb-modul-secili .fb-ozellik{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 14px;padding:0 16px 2px;scrollbar-width:none}
+ .fb-ozellik::-webkit-scrollbar{display:none}
+ #flexa-building-studio .fb-ozellik button{flex:none;height:40px;padding:0 16px;border-radius:var(--pill);background:#f1f0ed;font-size:14px;font-weight:600}
+ #flexa-building-studio .fb-ozellik button[aria-pressed=true]{background:var(--ink);color:var(--white)}
+ .fb-modul-secili .fb-roof-editor,.fb-modul-secili .fb-wall-editor,.fb-modul-secili .fb-floor-editor{display:none!important}
+ #flexa-building-studio[data-ozellik=cati] .fb-roof-editor:not([hidden]){display:block!important}
+ #flexa-building-studio[data-ozellik=panel] .fb-wall-editor,#flexa-building-studio[data-ozellik=kapi] .fb-wall-editor{display:flex!important}
+ #flexa-building-studio[data-ozellik=zemin] .fb-floor-editor:not(.fb-kabin-ayar){display:block!important}
+ #flexa-building-studio[data-ozellik=isik] .fb-kabin-ayar,#flexa-building-studio[data-ozellik=bant] .fb-kabin-ayar{display:block!important}
+ #flexa-building-studio[data-ozellik=isik] .fb-kabin-ayar>:not(.fb-isik),#flexa-building-studio[data-ozellik=bant] .fb-kabin-ayar>.fb-isik{display:none!important}
+ .fb-modul-secili .fb-section-label{display:none}
+ #flexa-building-studio.fb-modul-secili .fb-wall-editor>.fb-section-label{display:none}
+ .fb-modul-secili .fb-inspector section{border:0;padding-top:0;margin-top:0}
+}
+/* Telefon arayüzü 4: Paneller — dört yüz açılmış şerit (Ön · Sağ · Arka · Sol), seçili panel koyu çerçeveli; altta türler, "Tüm yüze uygula", "Bitti".
+   Sahnede panele dokunmak da seçer; panel kartı bu ekranda çıkmaz. Seç · Taşı · Panel şeridi telefonda yok (sürükle = taşı, Paneller = panel aracı). */
+.fb-acilim,.fb-acilim-tip,.fb-acilim-alt{display:none}
+@media(max-width:700px){
+ #flexa-building-studio .fb-bottom-tools{display:none!important}
+ #flexa-building-studio[data-ozellik=panel] .fb-panel-araci,#flexa-building-studio[data-ozellik=panel] .fb-kart,#flexa-building-studio[data-ozellik=kapi] .fb-panel-araci,#flexa-building-studio[data-ozellik=kapi] .fb-kart{display:none!important}
+ #flexa-building-studio[data-ozellik=panel] .fb-main:has(.fb-kart:not([hidden])) .fb-sidebar,#flexa-building-studio[data-ozellik=kapi] .fb-main:has(.fb-kart:not([hidden])) .fb-sidebar{transform:none;visibility:visible}
+ #flexa-building-studio[data-ozellik=panel] .fb-wall-editor>[data-action=wall-all],#flexa-building-studio[data-ozellik=kapi] .fb-wall-editor>[data-action=wall-all]{display:none!important}
+ #flexa-building-studio[data-ozellik=panel] .fb-acilim,#flexa-building-studio[data-ozellik=kapi] .fb-acilim{display:flex;gap:6px;margin-bottom:14px}
+ .fb-acilim-yuz{display:flex;flex-direction:column;gap:5px;min-width:0}
+ .fb-acilim-yuz>span{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+ .fb-acilim-yuz>div{display:flex;gap:2px;height:58px;padding:3px;border-radius:8px;background:#141414}
+ .fb-acilim-yuz:nth-child(odd){flex:3}.fb-acilim-yuz:nth-child(even){flex:1.4}
+ #flexa-building-studio .fb-acilim-yuz button{flex:1;min-width:0;height:100%;padding:0;border-radius:4px;background:#cfdde2;outline-offset:1px}
+ #flexa-building-studio .fb-acilim-yuz button[aria-pressed=true]{outline:3px solid #F2B300;z-index:1}
+ #flexa-building-studio .fb-acilim-yuz .fb-p-sandvic{background:#3a3a3a}
+ #flexa-building-studio .fb-acilim-yuz .fb-p-lambri{background:#8a6a4a}
+ #flexa-building-studio .fb-acilim-yuz .fb-p-panjur{background:repeating-linear-gradient(#efe9df 0 3px,#a07850 3px 5px)}
+ #flexa-building-studio .fb-acilim-yuz .fb-p-panjur-siyah{background:repeating-linear-gradient(#eee 0 3px,#141414 3px 5px)}
+ #flexa-building-studio .fb-acilim-yuz .fb-p-lightbox{background:#f3efe6}
+ #flexa-building-studio .fb-acilim-yuz .fb-p-videowall{background:linear-gradient(135deg,#7b3fe4,#e04a8a,#f2b300)}
+ #flexa-building-studio .fb-acilim-yuz .fb-p-railing{background:repeating-linear-gradient(90deg,transparent 0 4px,#bbb 4px 5px)}
+ #flexa-building-studio .fb-acilim-yuz .fb-p-none{background:transparent;box-shadow:inset 0 0 0 1px #666}
+ #flexa-building-studio .fb-acilim-yuz .fb-p-kapi{background:#cfdde2;box-shadow:inset 0 0 0 2px #F2B300;pointer-events:none}
+ .fb-bitisik>div{align-items:center;justify-content:center;background:#f1f0ed!important}
+ .fb-bitisik i{font-style:normal;font-size:10px;color:var(--muted)}
+ #flexa-building-studio[data-ozellik=panel] .fb-acilim-tip,#flexa-building-studio[data-ozellik=kapi] .fb-acilim-tip{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}
+ .fb-acilim-tip::-webkit-scrollbar{display:none}
+ #flexa-building-studio .fb-acilim-tip button{flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;width:62px;padding:0;font-size:11px;font-weight:500;color:var(--ink-2)}
+ .fb-acilim-tip i{display:block;width:40px;height:72px;border-radius:6px;background:#eee center/cover no-repeat;box-shadow:inset 0 0 0 1px rgb(0 0 0/.08)}
+ .fb-acilim-tip i.fb-bos{background:none;box-shadow:inset 0 0 0 1.5px #bbb;border:0}
+ #flexa-building-studio .fb-acilim-tip button[aria-pressed=true] i{outline:2.5px solid var(--ink);outline-offset:2px}
+ #flexa-building-studio .fb-acilim-tip button[aria-pressed=true]{color:var(--ink);font-weight:650}
+ #flexa-building-studio[data-ozellik=panel] .fb-acilim-alt,#flexa-building-studio[data-ozellik=kapi] .fb-acilim-alt{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+ #flexa-building-studio .fb-acilim-bitti{height:44px;padding:0 26px;border-radius:var(--pill);background:var(--ink);color:var(--white);font-size:15px;font-weight:650}
+}
+@media(max-width:700px){#flexa-building-studio[data-ozellik=panel] .fb-canvas-wrap{z-index:auto!important}}   /* panel kartı gizliyken sahne üst düğmelerin üstüne çıkmasın */
+@media(max-width:700px){#flexa-building-studio .fb-objects-link{display:none!important}}   /* telefon: "Tasarımımdaki parçalar" yok (kullanıcı 2026-12-18) */
+/* Telefon · Bant: reklam bandı ızgarası (Üst / Alt × dört yüz) + bant rengi; Ekle sayfasında ayrı "Reklam bantları" çipi yok */
+.fb-reklam{display:none}
+@media(max-width:700px){
+ #flexa-building-studio .fb-steps [data-category=ads]{display:none}
+ #flexa-building-studio .fb-steps li:has([data-category=ads]){display:none}
+ #flexa-building-studio[data-ozellik=bant] .fb-reklam{display:block;order:-1}
+ #flexa-building-studio[data-ozellik=bant] .fb-kabin-ayar{display:flex!important;flex-direction:column}
+ .fb-reklam-baslik{margin:0 0 8px;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.02em}
+ .fb-reklam-baslik:last-child{margin:18px 0 0}
+ .fb-reklam-izgara{display:grid;grid-template-columns:34px repeat(4,1fr);gap:6px;align-items:center}
+ .fb-reklam-izgara>span{font-size:11px;font-weight:600;color:var(--ink-2);text-align:center}
+ .fb-reklam-izgara>span:nth-child(5n+1){text-align:left}
+ #flexa-building-studio .fb-reklam-izgara button{height:40px;border-radius:10px;background:#f1f0ed;font-size:17px;font-weight:600;color:var(--ink-2)}
+ #flexa-building-studio .fb-reklam-izgara button[aria-pressed=true]{background:var(--ink);color:var(--white)}
+ #flexa-building-studio .fb-reklam-izgara button:disabled{opacity:.35}
+}
+@media(max-width:700px){#flexa-building-studio .fb-reklam .fb-reklam-baslik:last-child{margin:20px 0 10px}}
+/* Telefon · Bant: çerçeve bandı rengi yok (bantlar siyah); renk yalnız reklam bandına, kabinde bant varsa görünür */
+@media(max-width:700px){
+ #flexa-building-studio[data-ozellik=bant] .fb-kabin-ayar>:not(.fb-reklam){display:none!important}
+ .fb-reklam-renk{display:flex;gap:10px;flex-wrap:wrap}
+ #flexa-building-studio .fb-reklam-renk button{width:38px;height:38px;border-radius:50%;box-shadow:inset 0 0 0 1px rgb(0 0 0/.12)}
+ #flexa-building-studio .fb-reklam-renk button[aria-pressed=true]{outline:2.5px solid var(--ink);outline-offset:2px}
+}
+/* Telefon · Paneller: tür sırasının sonunda giriş kapıları; kapılı panel dokunulabilir (kapının ayarlarını açar) */
+@media(max-width:700px){
+ #flexa-building-studio .fb-acilim-yuz .fb-p-kapi{pointer-events:auto;background:#f6e3a6;box-shadow:inset 0 0 0 2px #F2B300}
+ .fb-acilim-ayrac{flex:none;width:1px;align-self:stretch;margin:4px 4px 22px;background:var(--line)}
+ .fb-kapi-ikon{display:block;width:40px;height:72px;border-radius:6px;background:#f6f5f2;box-shadow:inset 0 0 0 1px rgb(0 0 0/.1);position:relative}
+ .fb-kapi-ikon::before{content:"";position:absolute;left:9px;right:9px;top:8px;bottom:0;border:2.5px solid #141414;border-bottom:0;border-radius:2px 2px 0 0}
+ .fb-kapi-ikon::after{content:"";position:absolute;right:14px;top:40px;width:2.5px;height:8px;border-radius:2px;background:#141414}
+ .fb-kapi-slide::after{right:auto;left:19px;top:20px;width:2px;height:44px;background:#141414;opacity:.5}
+ .fb-kapi-slide2::after{right:auto;left:19px;top:8px;width:2px;height:64px;background:#141414}
+}
+
+/* Telefon (kullanıcı 2026-12-18): kabin ayarlarında "Kapı" çipi — aynı açılım şeridi, altta yalnız kapılar; Paneller'de yalnız panel türleri */
+@media(max-width:700px){
+ #flexa-building-studio[data-ozellik=kapi] .fb-wall-editor{display:flex!important}
+ #flexa-building-studio[data-ozellik=kapi] [data-acilim-tip],#flexa-building-studio .fb-acilim-ayrac,#flexa-building-studio[data-ozellik=panel] [data-acilim-kapi]{display:none!important}
+}
+@media(max-width:700px){#flexa-building-studio[data-ozellik=kapi] .fb-canvas-wrap{z-index:auto!important}}
+/* Telefon · Kapı: şerit yok — türü seç, kabinde yeşil yerlere dokun (modül ekler gibi) */
+@media(max-width:700px){
+ #flexa-building-studio[data-ozellik=kapi] .fb-acilim{display:none!important}
+ #flexa-building-studio[data-ozellik=kapi] .fb-acilim-tip{gap:14px}
+ #flexa-building-studio .fb-acilim-tip [data-acilim-kapi][aria-pressed=true] i{outline:2.5px solid #22a05b;outline-offset:2px}
+ #flexa-building-studio .fb-acilim-tip [data-acilim-kapi][aria-pressed=true]{color:var(--ink);font-weight:650}
+}
+/* Telefon · Kapı: kapılar Ekle'deki kartlarla aynı görünür; seçili kart yeşil çerçeveli */
+@media(max-width:700px){
+ #flexa-building-studio .fb-acilim-tip .fb-kapi-kart{flex:0 0 31%;width:auto;padding:0;touch-action:manipulation;cursor:pointer;font-size:13px;color:var(--ink)}
+ #flexa-building-studio .fb-acilim-tip .fb-kapi-kart strong{font-size:13px;line-height:1.25}
+ #flexa-building-studio .fb-acilim-tip .fb-kapi-kart .fb-piece-art{margin-bottom:8px}
+ #flexa-building-studio .fb-acilim-tip .fb-kapi-kart[aria-pressed=true] .fb-piece-art{box-shadow:0 0 0 2.5px #22a05b;background:#e8f4ec}
+ #flexa-building-studio .fb-acilim-tip .fb-kapi-kart[aria-pressed=true] i{outline:none}
+}
+@media(max-width:700px){#flexa-building-studio .fb-steps li:has([data-category=doors]),#flexa-building-studio .fb-steps li:has([data-category=materials]){display:none!important}}   /* telefon: kapı ve panel kabin ayarlarında; Ekle de yok (kullanıcı 2026-12-18) */
+/* Telefon · İç mekân: kabin ayarlarında; Ekle'de yok. Eşyalar yana kayan sıra, seçili kart yeşil; çatı gizli */
+.fb-ic-liste{display:none}
+@media(max-width:700px){
+ #flexa-building-studio .fb-steps li:has([data-category=interior]){display:none!important}
+ #flexa-building-studio[data-ozellik=ic] .fb-ic-liste{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:none}
+ .fb-ic-liste::-webkit-scrollbar{display:none}
+ #flexa-building-studio .fb-ic-kart{flex:0 0 34%;padding:0;touch-action:manipulation;cursor:pointer}
+ #flexa-building-studio .fb-ic-kart strong{font-size:13px;line-height:1.25}
+ #flexa-building-studio .fb-ic-kart .fb-piece-art{margin-bottom:8px}
+ #flexa-building-studio .fb-ic-kart[aria-pressed=true] .fb-piece-art{box-shadow:0 0 0 2.5px #22a05b}
+ #flexa-building-studio[data-ozellik=ic] .fb-canvas-wrap{z-index:auto!important}
+}
+/* Telefon (kullanıcı 2026-12-18): Döndür · Kopyala · Sil sayfanın sol üstündeki küçük ••• düğmesiyle açılır;
+   geri al / yinele üst sırada (← + yanında); Paylaş yalnız simge */
+.fb-kisayol-ac{display:none}
+@media(max-width:700px){
+ #flexa-building-studio.fb-secim .fb-kisayol-ac{display:flex;align-items:center;justify-content:center;position:absolute;left:16px;top:-58px;width:44px;height:44px;border-radius:50%;background:var(--white);color:var(--ink);box-shadow:0 2px 10px rgb(0 0 0/.14)}
+ .fb-kisayol-ac svg{width:20px;height:20px;fill:currentColor}
+ #flexa-building-studio.fb-kisayol-acik .fb-kisayol-ac{background:var(--ink);color:var(--white)}
+ #flexa-building-studio.fb-secim:not(.fb-kisayol-acik) .fb-kisayol{display:none!important}
+ #flexa-building-studio.fb-secim .fb-kisayol{left:68px;transform:none;top:-64px}
+ .fb-history{top:10px!important;right:auto!important;left:110px;height:42px;box-shadow:0 1px 6px rgb(0 0 0/.12)}
+ #flexa-building-studio .fb-ust-paylas{width:38px;padding:0;justify-content:center}
+ #flexa-building-studio .fb-ust-paylas span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media(max-width:700px){#flexa-building-studio[data-ozellik=kapi] .fb-acilim-alt{display:none!important}}   /* Kapı: Bitti yok (kullanıcı 2026-12-18) */
+@media(max-width:700px){#flexa-building-studio .fb-acilim-alt{display:none!important}}   /* telefon: hiçbir sekmede Bitti yok (kullanıcı 2026-12-18); çıkış başka sekme ya da × */
+/* Telefon: Işık ve Zemin aynı boyda; kısa sekmelerde (Zemin, Işık, Çatı, Bant) sayfa aynı yükseklikte, sekme değişince kabin zıplamaz */
+@media(max-width:700px){#flexa-building-studio .fb-isik{margin-bottom:0}#flexa-building-studio.fb-modul-secili:is([data-ozellik=zemin],[data-ozellik=isik],[data-ozellik=cati],[data-ozellik=bant]) .fb-sidebar{min-height:335px}}
+/* Telefon: Kapı ve İç mekân kartları aynı boyda; bu iki sekmede de sayfa diğer kısa sekmelerle aynı yükseklikte */
+@media(max-width:700px){#flexa-building-studio .fb-acilim-tip .fb-kapi-kart,#flexa-building-studio .fb-ic-kart{flex:0 0 31%}#flexa-building-studio.fb-modul-secili:is([data-ozellik=kapi],[data-ozellik=ic]) .fb-sidebar{min-height:335px}}
+@media(max-width:700px){#flexa-building-studio .fb-reklam-izgara{gap:8px}#flexa-building-studio .fb-reklam-izgara button{height:46px}}   /* Bant: altta boşluk kalmasın, sayfa boyu aynı (kullanıcı 2026-12-18) */
+@media(max-width:700px){#flexa-building-studio .fb-reklam>.fb-reklam-baslik:first-child{display:none}}   /* Bant: "Reklam bandı" başlığı yok (kullanıcı 2026-12-18) */
+@media(max-width:700px){#flexa-building-studio .fb-reklam-renk-b{display:none!important}#flexa-building-studio .fb-reklam-renk{margin-top:16px}}   /* Bant: "Reklam bandı rengi" başlığı da yok */
+/* Telefon · Paneller, Apple tarzı (kullanıcı 2026-12-18): segment yüz seçici; seçili yüzün panelleri büyük kutular, seçim içten çizilir (kırpılmaz);
+   türler tek satır, tam adlar; kayan sıraların sağ kenarı yumuşakça solar */
+@media(max-width:700px){
+ #flexa-building-studio[data-ozellik=panel] .fb-acilim{display:block}
+ .fb-seg{display:flex;padding:2px;border-radius:10px;background:#f1f0ed;margin-bottom:12px}
+ #flexa-building-studio .fb-seg button{flex:1;height:34px;border-radius:8px;font-size:14px;font-weight:500;color:var(--ink-2);transition:background .2s,box-shadow .2s}
+ #flexa-building-studio .fb-seg button[aria-pressed=true]{background:var(--white);color:var(--ink);font-weight:600;box-shadow:0 1px 4px rgb(0 0 0/.14)}
+ #flexa-building-studio .fb-seg button:disabled{color:#c4c2bd}
+ .fb-yuz-panel{display:flex;gap:6px;height:78px;margin-bottom:16px}
+ #flexa-building-studio .fb-yuz-panel button{flex:1;min-width:0;height:100%;border-radius:10px;background:#d7e3e7;position:relative;padding:0}
+ #flexa-building-studio .fb-yuz-panel button b{position:absolute;left:0;right:0;bottom:6px;font-size:11px;font-weight:600;color:rgb(20 20 20/.55)}
+ #flexa-building-studio .fb-yuz-panel button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #F2B300}
+ #flexa-building-studio .fb-yuz-panel .fb-p-sandvic{background:#3a3a3a}#flexa-building-studio .fb-yuz-panel .fb-p-sandvic b{color:#ddd}
+ #flexa-building-studio .fb-yuz-panel .fb-p-lambri{background:#8a6a4a}#flexa-building-studio .fb-yuz-panel .fb-p-lambri b{color:#f3e6d8}
+ #flexa-building-studio .fb-yuz-panel .fb-p-panjur{background:repeating-linear-gradient(#efe9df 0 3px,#a07850 3px 5px)}
+ #flexa-building-studio .fb-yuz-panel .fb-p-panjur-siyah{background:repeating-linear-gradient(#eee 0 3px,#141414 3px 5px)}
+ #flexa-building-studio .fb-yuz-panel .fb-p-lightbox{background:#f3efe6}
+ #flexa-building-studio .fb-yuz-panel .fb-p-videowall{background:linear-gradient(135deg,#7b3fe4,#e04a8a,#f2b300)}#flexa-building-studio .fb-yuz-panel .fb-p-videowall b{color:#fff}
+ #flexa-building-studio .fb-yuz-panel .fb-p-railing{background:repeating-linear-gradient(90deg,#f6f5f2 0 6px,#bbb 6px 7px)}
+ #flexa-building-studio .fb-yuz-panel .fb-p-none{background:#fff;box-shadow:inset 0 0 0 1.5px #c9c7c2}
+ #flexa-building-studio .fb-yuz-panel .fb-p-none[aria-pressed=true]{box-shadow:inset 0 0 0 3px #F2B300}
+ #flexa-building-studio .fb-yuz-panel .fb-p-kapi{background:#f6e3a6;pointer-events:auto}
+ /* türler: tek satır, tam ad, seçim çerçevesi kırpılmaz */
+ #flexa-building-studio[data-ozellik=panel] .fb-acilim-tip{padding:6px 16px 8px;gap:12px}
+ #flexa-building-studio .fb-acilim-tip [data-acilim-tip]{flex:0 0 66px;white-space:nowrap}
+ #flexa-building-studio .fb-acilim-tip [data-acilim-tip] span{overflow:hidden;text-overflow:ellipsis;max-width:100%;display:block}
+ #flexa-building-studio .fb-acilim-tip [data-acilim-tip] i{width:48px;height:76px;margin:0 auto}
+ /* kayan sıralar: sağ kenar yumuşak solar */
+ #flexa-building-studio .fb-acilim-tip,#flexa-building-studio .fb-ozellik,#flexa-building-studio .fb-ic-liste,#flexa-building-studio .fb-category-menu{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+}
+@media(max-width:700px){.fb-yuz-panel{margin-bottom:4px}}
+/* Telefon · Paneller: kutularda düz renk yerine panelin gerçek görseli (lambri, panjur… tanınsın); numara küçük beyaz etikette */
+@media(max-width:700px){
+ #flexa-building-studio .fb-yuz-panel button{background-size:cover;background-position:center}
+ #flexa-building-studio .fb-yuz-panel .fb-p-glass{background-image:url(./assets/kabin/panel-cam.webp)}
+ #flexa-building-studio .fb-yuz-panel .fb-p-sandvic{background-image:url(./assets/kabin/panel-sandvic.webp)}
+ #flexa-building-studio .fb-yuz-panel .fb-p-lambri{background:url(./assets/kabin/panel-lambri.webp) center/cover}
+ #flexa-building-studio .fb-yuz-panel .fb-p-panjur{background:url(./assets/kabin/panel-panjur.webp) center/cover}
+ #flexa-building-studio .fb-yuz-panel .fb-p-panjur-siyah{background:url(./assets/kabin/panel-panjur-siyah.webp) center/cover}
+ #flexa-building-studio .fb-yuz-panel .fb-p-lightbox{background:url(./assets/kabin/panel-lightbox.webp) center/cover}
+ #flexa-building-studio .fb-yuz-panel .fb-p-videowall{background:url(./assets/kabin/panel-videowall.webp) center/cover}
+ #flexa-building-studio .fb-yuz-panel .fb-p-railing{background:#f6f5f2 url(./assets/kabin/panel-korkuluk.webp) center/cover}
+ #flexa-building-studio .fb-yuz-panel button b{left:50%;right:auto;bottom:6px;transform:translateX(-50%);min-width:22px;padding:2px 6px;border-radius:10px;background:rgb(255 255 255/.9);color:var(--ink)!important;font-size:11px;line-height:1.2}
+}
+/* iOS: 16 px altındaki giriş kutusuna odaklanınca Safari ekranı büyütüyor (Paylaş · Kopyala); telefonda tüm giriş / seçim kutuları 16 px */
+@media(max-width:700px){#flexa-building-studio input,#flexa-building-studio select,#flexa-building-studio textarea{font-size:16px!important}}
+/* Telefon (kullanıcı 2026-12-18): kapı / eşya / bant ayarları kabin ekranıyla aynı dilde — açılır liste yerine çipler, eşyada görselli kartlar,
+   bölüm başlığı ve açıklama yazısı yok; Görünüm menüsü ekrandan taşmaz; bant renginde özel renk */
+.fb-segler{display:none}
+@media(max-width:700px){
+ #flexa-building-studio :is(.fb-door-editor,.fb-interior-editor) select{display:none}
+ #flexa-building-studio :is(.fb-door-editor,.fb-interior-editor) .fb-segler{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+ #flexa-building-studio .fb-segler button{height:40px;padding:0 16px;border-radius:var(--pill);background:#f1f0ed;font-size:14px;font-weight:550;color:var(--ink)}
+ #flexa-building-studio .fb-segler button[aria-pressed=true]{background:var(--ink);color:var(--white)}
+ #flexa-building-studio .fb-segler button:disabled{opacity:.35}
+ #flexa-building-studio .fb-segler.fb-segler-kart{flex-wrap:nowrap;overflow-x:auto;margin:6px -16px 0;padding:2px 16px 6px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+ .fb-segler-kart::-webkit-scrollbar{display:none}
+ #flexa-building-studio .fb-segler-kart button{flex:0 0 31%;height:auto;padding:0;border-radius:0;background:none;display:flex;flex-direction:column;gap:6px;font-size:12px;text-align:left}
+ #flexa-building-studio .fb-segler-kart button i{display:block;aspect-ratio:4/3;border-radius:var(--radius);background:var(--soft) center/contain no-repeat}
+ #flexa-building-studio .fb-segler-kart button[aria-pressed=true]{background:none;color:var(--ink);font-weight:650}
+ #flexa-building-studio .fb-segler-kart button[aria-pressed=true] i{box-shadow:0 0 0 2.5px var(--ink)}
+ #flexa-building-studio .fb-segler-kart button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #flexa-building-studio :is(.fb-door-editor,.fb-interior-editor,.fb-ad-editor) :is(.fb-section-label,.fb-note,.fb-floor-line,[data-out=unit-size],.fb-print-table){display:none!important}
+ #flexa-building-studio :is(.fb-door-editor,.fb-interior-editor) .fb-field{font-size:12px;color:var(--muted);font-weight:500;margin-bottom:14px}
+ #flexa-building-studio .fb-door-editor .fb-field-row{display:block}
+ /* Görünüm menüsü: sağdaki düğmeye hizalı, ekran içinde */
+ #flexa-building-studio .fb-view-panel{left:auto;right:0;transform-origin:bottom right;width:min(320px,calc(100vw - 32px))}
+ /* bant: özel renk */
+ #flexa-building-studio .fb-ozel-renk{position:relative;width:38px;height:38px;border-radius:50%;background:conic-gradient(#e44,#fb3,#4c6,#3ae,#a4e,#e44);box-shadow:inset 0 0 0 1px rgb(0 0 0/.12);cursor:pointer}
+ #flexa-building-studio .fb-ozel-renk[data-dolu]{background:var(--renk)}
+ #flexa-building-studio .fb-ozel-renk[aria-pressed=true]{outline:2.5px solid var(--ink);outline-offset:2px}
+ .fb-ozel-renk input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+}
+@media(max-width:700px){#flexa-building-studio .fb-view-panel .fb-row-text small,#flexa-building-studio .fb-view-panel-title{display:none}}   /* Görünüm: yalnız başlıklar */
+@media(max-width:700px){.fb-walking .fb-ekle-dugme{display:none!important}}
+@media(max-width:700px){#flexa-building-studio .fb-yuz-panel .fb-p-kapi{pointer-events:none;cursor:default}}
+@media(max-width:700px){#flexa-building-studio .fb-reklam-renk{flex-wrap:nowrap;justify-content:space-between;gap:0}}
+/* Yeni tasarım: telefonda boş sayfa simgesi ( artı "ekle" gibi okunuyordu, kullanıcı 2026-12-18) */
+.fb-ikon-tel{display:none}
+@media(max-width:700px){#flexa-building-studio [data-action=new] svg:not(.fb-ikon-tel){display:none}#flexa-building-studio [data-action=new] .fb-ikon-tel{display:block}}
+/* Yeni tasarım: telefonda simge + "Yeni" yazısı (kullanıcı 2026-12-18) */
+@media(max-width:700px){#flexa-building-studio .fb-ust-dugme[data-action=new]{width:auto;padding:0 14px 0 11px;gap:6px;border-radius:var(--pill)}#flexa-building-studio .fb-ust-dugme[data-action=new] span{position:static;width:auto;height:auto;overflow:visible;clip-path:none;font-size:14px;font-weight:600}#flexa-building-studio .fb-history{left:146px}}
+@media(max-width:700px){#flexa-building-studio .fb-ust-dugme[data-action=new] svg{display:none!important}#flexa-building-studio .fb-ust-dugme[data-action=new]{padding:0 16px;height:42px}}   /* simge yok, yalnız "Yeni" */
+@media(max-width:700px){#flexa-building-studio .fb-history{left:122px}}
+@media(max-width:700px){#flexa-building-studio .fb-history{left:132px}}
+/* Yeni tasarım telefonda sağ alttaki menüde (kullanıcı 2026-12-18); üstte yok */
+.fb-tel-yeni{display:none!important}
+@media(max-width:700px){#flexa-building-studio .fb-tel-yeni{display:flex!important}#flexa-building-studio hr.fb-tel-yeni{display:block!important}#flexa-building-studio .fb-header [data-action=new]{display:none!important}#flexa-building-studio .fb-history{left:62px}}
+@media(max-width:700px){#flexa-building-studio .fb-view-panel [data-action=new] svg{display:block!important;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}}
+/* Telefon (kullanıcı 2026-12-18): İçeride gez sağ altta Görünüm'ün üstünde; geri al sol altta, yinele yalnız geri alınmış adım varken.
+   Alt sayfa açıkken geri al üstte, geri düğmesinin yanında (sayfanın altında kalmasın) */
+@media(max-width:700px){
+ #flexa-building-studio .fb-walk-button{left:auto;right:16px;bottom:80px;width:46px;height:46px}
+ #flexa-building-studio .fb-history{position:fixed!important;top:auto!important;left:16px!important;bottom:24px!important;height:46px;margin:0;padding:0 4px;border-radius:23px;background:var(--white);box-shadow:0 1px 6px rgb(0 0 0/.12)}
+ #flexa-building-studio .fb-history [data-action=redo]:disabled{display:none}
+ #flexa-building-studio .fb-history [data-action=undo]:disabled{opacity:.35}
+ #flexa-building-studio.fb-sayfa .fb-history{bottom:auto!important;top:10px!important;left:62px!important;height:42px}
+ .fb-walking .fb-history{display:none!important}
+}
+/* Telefon: Mesafe ölç modu üstte hap olarak görünür, Bitti ile çıkılır; görsel yükleme açıklama satırı yok */
+.fb-tape-bitti{display:none}
+@media(max-width:700px){
+ #flexa-building-studio .fb-tape-bar{position:fixed;top:66px;left:50%;right:auto;transform:translateX(-50%);display:flex;align-items:center;gap:10px;height:44px;padding:0 6px 0 16px;border-radius:22px;background:var(--ink);color:var(--white);font-size:14px;font-weight:600;white-space:nowrap;z-index:26}
+ #flexa-building-studio .fb-tape-bar[hidden]{display:none!important}
+ #flexa-building-studio .fb-tape-bar button{height:34px;padding:0 14px;border-radius:17px;background:rgb(255 255 255/.16);color:var(--white);font-size:13px;font-weight:600}
+ #flexa-building-studio .fb-tape-bitti{display:block;background:var(--white)!important;color:var(--ink)!important}
+ #flexa-building-studio .fb-upload small{display:none}
+}
+@media(max-width:700px){#flexa-building-studio:has(.fb-view-panel:not([hidden])) .fb-walk-button{opacity:0;pointer-events:none}}   /* Görünüm menüsü açıkken gez düğmesi menünün üstüne binmesin */
